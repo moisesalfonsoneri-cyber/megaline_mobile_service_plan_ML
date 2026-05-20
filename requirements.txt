@@ -1,0 +1,8 @@
+pandas
+plotly
+scipy
+matplotlib
+notebook
+ipykernel
+scikit-learn
+seaborn

@@ -1,0 +1,3256 @@
+Notas,
+bajar jupyter
+\n #interlineado o espacio abajo
+\t #tabulador or tab
+\'s #carácter de salida
+
+En pandas, cuando quieres aplicar métodos de string a una columna completa, necesitas usar el accessor .str primero:
+
+plans['plan_name'].str.title() #necesitas usar el accessor .str primero:
+
+ 
+### Métodos que necesitarás usar:
+# - .strip() - para limpiar espacios
+# - .replace() - para reemplazar caracteres
+# - .split() - para separar texto divide un string en una lista usando un separador:
+# - .title() - para capitalizar palabras
+# - .upper() - para mayúsculas
+# - .int() - para convertir a entero df['column'].astype(int)
+contador=0 #para el numero de interaciones
+
+¿Qué es sorted()?
+sorted() es una función de Python que ordena elementos de una lista, tupla o cualquier secuencia.
+sorted(df['genre'].unique())
+
+OPERADORES DE COMPARACION. Expresiones Lógicas, Ope comparación, Ope lógicos y Funciones Predicado.
+| Operador | Significado           | Ejemplo     | Resultado |
+|----------|------------------------|-------------|------------|
+| ==       | Igualdad               | 5 == 5      | True       |
+| !=       | Desigualdad            | 5 != 2      | True       |
+| >        | Mayor que              | 5 > 2       | True       |
+| <        | Menor que              | 5 < 2       | False      |
+| >=       | Mayor o igual que      | 5 >= 2      | True       |
+| <=       | Menor o igual que      | 5 <= 5      | True       |
+
+OPERADORES LOGICOS
+| Operador | Significado                                      | Ejemplo             | Resultado |
+|----------|--------------------------------------------------|---------------------|-----------|
+| and      | Ambas condiciones deben ser verdaderas           | 5 > 2 and 3 < 5     | True      |
+| or       | Al menos una condición debe ser verdadera        | 5 > 2 or 3 > 5      | True      |
+| not      | Revierte el valor verdadero de una condición     | not (5 > 2)         | False     |
+
+#if<statemnet is True>,THEN<do this>
+shawshank_release_year = 1994
+titanic_release_year = 1997
+
+shawshank_release_year > titanic_release_year
+print(not shawshank_release_year < titanic_release_year)
+
+#primero, vamos a escribir como lo hicimos antes y a eimprimir el resultado
+movie_info = ['Fight Club', 'USA', 1999, 'thriller, drama, crime', 139, 8.644]
+
+FUNCIONES DE PREDICADO
+#segundo, vamos a revertirlo usando 'not' y a volver a imprimir el resultado
+print(not(movie_info[2] > 1996 and movie_info[2] < 1998))
+# islower() True en Minisculas
+# isdigit() True un stream solo numeros
+# isalpha() True un stream solo letras; False si contiene signos devuelve
+
+print('hola'.islower())
+print('777'.isdigit())
+print('la cadena contien espacios...'.isalpha())
+
+SENTENCIAS IF & ELSE
+if weather=='lluvia':
+	print('llevar paraguas')
+
+===DICCIONARIOS===
+Método	Descripción	Código de ejemplo	Salida de ejemplo
+dict.items()	Devuelve una lista que contiene una tupla para cada par clave-valor	print(list(ex.items()))	[('A', 1), ('B', 2)]
+dict.keys()	Devuelve una lista que contiene las claves del diccionario	print(list(ex.keys()))	['A', 'B']
+dict.get()	Devuelve el valor de la clave especificada o un valor predeterminado si no se encuentra la clave	print(ex.get('A', 'No encontrado')) print(ex.get('C', 'No encontrado'))	1 No encontrado
+dict.values()	Devuelve una lista de todos los valores del diccionario	print(list(ex.values()))	[1, 2]
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+1) Para obtener un valor de un diccionario, necesitamos pasar la clave correcta a un par de corchetes o al método get():
+financial_info = {
+    'American Express': 93.23,
+    'Boeing': 178.44,
+    'Coca-Cola': 45.15,
+    'Nike': 97.99,
+    'JPMorgan':96.27,
+    'Walmart': 130.68 
+}
+
+walmart_price_1 = financial_info['Walmart']
+walmart_price_2 = financial_info.get('Walmart')
+
+print(walmart_price_1)
+print(walmart_price_2)
+
+NOTA: El código info['city'] solo funcionará si la clave correspondiente está en el diccionario. Si ese no es el caso, tendremos que utilizar try...except para controlar los errores. Es más práctico utilizar el método get(). En lugar de dar error, devuelve None o el valor que indiquemos.
+El método get() comprobará si la clave en cuestión está en el diccionario y devolverá su valor. Pero se tiene que pasar la clave completa 'Pizza margarita'. Si solo se pasa una parte o no se escribe correctamente, el método no será capaz de encontrar el valor y devolverá None.
+
+2) Agregar un nuevo par clave-valor a un diccionario se puede hacer así de fácil:
+
+financial_info['Walt Disney'] = 119.34
+print(financial_info)
+
+3) *del o *pop() se utilizan para eliminar elementos de un diccionario:
+ 
+del financial_info['Nike']
+boeing_price = financial_info.pop('Boeing')
+print(financial_info)
+
+4) El método items() nos servirá para iterar sobre las claves y los valores. Recordemos que hay dos iteradores en dichos bucles.
+books = {
+        'George Orwell': '1984',
+    'Leo Tolstoy': 'Guerra y paz',
+    'Ralph Ellison': 'El hombre invisible',
+    'Antoine de Saint-Exupéry': 'El principito'
+}
+
+for author, title in books.items():
+    print(author, title)
+
+Ya has visto la construcción con el contador en varias ocasiones. Esta construcción también puede usarse para una lista de diccionarios. Los diccionarios se ordenan en una lista, por eso es fácil iterar sobre ellos en un bucle for. No hace falta disponer de un índice para llamar a un valor desde un diccionario. Se puede llamar al número de páginas si utilizamos la clave 'page_count'. La ventaja de la lista de diccionarios es que es fácil de utilizar para llamar a los elementos e iterar sobre los datos.
+
+
+total_page_count = 0
+
+for book in books:
+    total_page_count += book['page_count']
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+|                         | Tipo Python | Tipo Pandas |
+|-------------------------|-------------|--------------|
+| string                  | str         | object       |
+| número entero           | int         | int64        |
+| número de coma flotante| float       | float64      |
+| tipo de dato lógico     | bool        | bool         |
+
+Index(['user_id', 'total play', 'Artist', 'genre', 'track'], dtype='object')
+lista de nombres de columnas
+tipos de datos
+
+
+
+Para obtener los nombres de las columnas en pandas usas:
+column_names = df.columns
+
+Aquí necesitas obtener los tipos de datos de todas las columnas del DataFrame.
+data_types = df.dtypes
+
+Aquí necesitas usar el atributo shape de pandas. Este atributo te dice cuántas filas y columnas tiene tu DataFrame.
+El primer número = cantidad de filas
+El segundo número = cantidad de columnas
+data_shape = df.shape
+rows_number=df.shape[0]
+columns_number=df.shape[1]
+
+El método info() es como pedirle a tu DataFrame: "¡Cuéntame todo sobre ti!" Te muestra:
+Cuántas filas y columnas tienes
+Los nombres de las columnas
+Cuántos valores no nulos hay en cada columna
+Los tipos de datos de cada columna
+Cuánta memoria usa el DataFrame
+Es como un "resumen ejecutivo" de tus datos.
+df.info()
+NOTA: El método info() no retorna un valor que puedas almacenar en una variable. En su lugar, imprime directamente la información en la consola. Por eso cuando haces print(data_info) verás None.
+
+EJEMPLO:
+data_shape = df.shape 
+print(data_shape)
+df.info() # escribe tu código aquí
+# Escribe tu código aquí para mostrar la información del DataFrame
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Para acceder a los valores de una tabla en un DataFrame, tenemos a nuestra disposición el atributo 
+loc[]: df.loc[row, column]
+
+La row (fila) y la column (columna) 
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Observa cómo se utiliza en diferentes casos:
+INDEX
+
+Tipo			Notación completa		Notación abreviada
+Una celda		.loc[7, 'genre']	-
+Una columna		.loc[:, 'genre']		df['genre']
+Columnas múltiples	.loc[:, ['genre', 'Artist']]	df[['genre', 'Artist']]
+Múltiples columnas 	.loc[:,'total play': 'genre']	-
+consecutivas (slice)
+Una fila		.loc[1]				-
+Todas las filas, 	.loc[1:]			df[1:]
+empezando por la fila dada
+Todas las filas, 	.loc[:3] incluyendo 3		df[:3] sin incluir 
+3 hasta la fila dada
+Múltiples filas 	.loc[2:5] incluyendo 5		df[2:5] sin incluir 5
+consecutivas (slice)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+EJERCICIO 1:
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_chpt_11.csv')
+
+#escribe tu código aquí
+result= df.loc[7, 'track']
+print(result)
+
+EJERCICIO 2
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_chpt_11.csv')
+index_res = df.loc[2:10, 'genre'] # escribe tu código aquí
+print(index_res)# escribe tu código aquí
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_chpt_11.csv')
+
+index_res = df.loc[[6],'total play':'genre']
+# escribe tu código aquí
+print(index_res)
+
+==================
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_chpt_11.csv')
+
+index_res = df.loc[9:19]
+# escribe tu código aquí
+print(index_res)
+
+=========
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_chpt_11.csv')
+
+index_res = df.loc[5,'total play':'genre']
+# escribe tu código aquí
+print(index_res)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ df[df['user_id'] == '5D9AAD37']['total play'].mean()
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+# Filtrar por géneros jazz y rock
+jazz_df = df[df['genre'] == 'jazz'] # escribe tu código aquí
+rock_df = df[df['genre'] == 'rock'] # escribe tu código aquí
+
+# Calcular la duración promedio de escucha para jazz y el tiempo total de escucha para rock
+avg_jazz_duration = jazz_df['total play'].mean() # escribe tu código aquí
+total_rock_time = rock_df['total play'].sum() # escribe tu código aquí
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+import pandas as pd
+
+column_names = [
+    'country',
+    'name',
+    'capacity_mw',
+    'latitude',
+    'longitude',
+    'primary_fuel',
+    'owner'
+]
+
+data = pd.read_csv(
+    '/datasets/gpp_modified.csv',
+    sep='|',
+    header=None,
+    names=column_names,
+    decimal=',',
+)
+
+print(data.head())
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+import pandas as pd
+
+df_categories = pd.read_excel('/datasets/product_reviews.xlsx', sheet_name='product_categories') 
+
+print(df_categories) # escribe tu código aquí
+
+++++++++++++++++++++++++++++++++++++++++++++++++
+*.sample()
+sample = data.sample(5, random_state=543210)
+*.ramdom_state=
+*.random
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Método/Atributo		Descripción				Salida
+info()			Proporciona un resumen conciso del DataFrame. Incluye número de filas, columnas, tipos de datos y valores no nulos.	Muestra información en consola.
+
+head(n)			Muestra las primeras n filas del DataFrame (por defecto, las primeras 5 filas).	DataFrame con las primeras n filas.
+
+sample(n)		Muestra una muestra aleatoria de n filas del DataFrame.	DataFrame con n filas seleccionadas al azar.
+
+shape			Devuelve una tupla con el número de filas y columnas del DataFrame.	Tupla (num_filas, num_columnas).
+dtypes			Muestra los 
+
+tipos de datos de cada columna.	Serie con nombres de columnas y tipos de datos.
+
+columns			Devuelve los nombres de las columnas del DataFrame.	Índice con nombres de las columnas.
+
+isnull().sum()		Cuenta el número de valores nulos en cada columna.	Serie con nombres de columnas y conteo de valores nulos.
+notnull().sum()		Cuenta el número de valores no nulos en cada columna.	Serie con nombres de columnas y conteo de valores no nulos.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Medida Descriptiva	Descripción	Aplicable a Columnas Numéricas	Aplicable a Columnas Categóricas
+count	Número de valores no nulos	Sí	Sí
+mean	Media aritmética de los valores	Sí	No
+std	Desviación estándar, que mide la dispersión de los valores	Sí	No
+min	Valor mínimo	Sí	No
+25%	Primer cuartil (25% de los valores están por debajo de este valor)	Sí	No
+50%	Mediana (50% de los valores están por debajo de este valor)	Sí	No
+75%	Tercer cuartil (75% de los valores están por debajo de este valor)	Sí	No
+max	Valor máximo	Sí	No
+unique	Número de valores únicos	No	Sí
+top	Valor que ocurre con mayor frecuencia	No	Sí
+freq	Frecuencia del valor más frecuente	No	Sí
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+df = pd.read_excel('month_stats.xlsx', sheet_name=['Clients', 'Cities]). Cargará los datos de todas las hojas en un objeto DataFrame.
+
+df_clients = pd.read_excel('month_stats.xlsx', sheet_name='Clients')
+df_citites = pd.read_excel('month_stats.xlsx', sheet_name='Cities')
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Pasa 'all' en el parámetro include.
+
+Es probable que las columnas que se pierdan sean las no numéricas. La opción include='all' hace que describe() proporcione estadísticas de todos los tipos de datos dentro del conjunto de datos, es decir, de todas las columnas (más detalles).
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Errores de contenido
+-valores ausentes
+-valores duplicados
+
+Errores estructurales
+-nombramiento incorrecto de columnas
+
+snake_case
+rename()
+
+METODO 
+print(df.columns) # Solo imprime el nombre de las columnas
+
+import pandas as pd
+
+measurements = [['Sun', 146, 152],
+                ['Moon', 0.36, 0.41],
+                ['Mercury', 82, 217],
+                ['Venus', 38, 261],
+                ['Mars', 56, 401],
+                ['Jupiter', 588, 968],
+                ['Saturn', 1195, 1660],
+                ['Uranus', 2750, 3150],
+                ['Neptune', 4300, 4700],
+                ['Halley\'s comet', 6, 5400]]
+
+header = ['Celestial bodies ', 'MIN', 'MAX']
+
+celestial = pd.DataFrame(data=measurements, columns=header)
+
+columns_new = {
+    "Celestial bodies ": "celestial_bodies",
+    "MIN": "min_distance",
+    "MAX": "max_distance",
+}
+
+celestial = celestial.rename(columns=columns_new)
+print(celestial.columns)
+#SALIDA:
+Index(['celestial_bodies', 'min_distance', 'max_distance'], dtype='object')
+
+
+MÉTODO INPLACE:
+columns_new = {
+    "Celestial bodies ": "celestial_bodies",
+    "MIN": "min_distance",
+    "MAX": "max_distance",
+}
+
+celestial.rename(columns=columns_new, inplace=True)
+print(celestial.columns)
+
+Index(['celestial_bodies', 'min_distance', 'max_distance'], dtype='object')
+
+df.rename(columns={'userid': 'user_id'}, inplace=True)
+print(df.columns)
+
+BUCLE EDICION DATOS NOMBRE COLUMNAS:
+new_col_names = []
+
+for old_name in celestial.columns:
+    name_stripped = old_name.strip()
+    name_lowered = name_stripped.lower()
+    name_no_spaces = name_lowered.replace(' ', '_')
+    new_col_names.append(name_no_spaces)
+
+celestial.columns = new_col_names
+
+EJEMPLO 2
+new_col_names = []
+
+for old_name in celestial.columns:
+    # Primero, elimina los espacios al principio y al final
+    name_stripped = old_name.strip()
+    # Luego, pon todas las letras en minúsculas
+    name_lowered = name_stripped.lower()
+    # Por último, reemplaza los espacios entre palabras por guiones bajos
+    name_no_spaces = name_lowered.replace(' ', '_')
+    # Agrega el nuevo nombre a la lista de nuevos nombres de columna
+    new_col_names.append(name_no_spaces)
+
+# Reemplaza los nombres anteriores por los nuevos
+celestial.columns = new_col_names
+
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+VALORES AUSENTES
+valores ausentes usando el método isna(), 
+completar los valores ausentes con el método fillna() y 
+eliminar filas o columnas con valores ausentes utilizando el método dropna().
+
+columns_to_replace = ['imported_cases']
+
+for col in columns_to_replace:
+	cholera[col].fillna(0, inplace=True)
+	Variable_nueva=cholera[col].fillna(0)
+
+
+cholera=cholera.dropna(subset=['total_cases','deaths','case_fatality_rate']) #elimina fila si es cero solo en esas columnas
+cholera=cholera.dropna(axis='columns') #requiere otro argumento de trabajar en las columnas
+
+¿Qué es un subset?
+Un subset es una porción o parte de un conjunto de datos más grande. Es como tomar solo algunas piezas de un rompecabezas completo.
+
+Analogía simple:
+Imagina que tienes una caja de 1000 cartas de videojuegos:
+
+Dataset completo: Las 1000 cartas
+Subset: Solo las cartas de juegos de Nintendo (tal vez 200 cartas)
+Otro subset: Solo las cartas de juegos del año 2020 (tal vez 50 cartas)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+# recorrer nombres de columna y remplazar los valores ausentes con ceros
+columns_to_replace = ['imported_cases']
+
+for col in columns_to_replace:
+    cholera[col].fillna(0, inplace=True)
+
+df = pd.read_csv('/datasets/music_log_raw.csv')
+
+OTRO EJEMPLO
+# escribe tu código aquí
+columns_to_replace = ['total play']
+
+for col in columns_to_replace:
+  df[col].fillna(0, inplace=True) # escribe tu código aquí
+        
+print(df.isna().sum()) #VALORES AUSENTES
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+RECORTAR O ELIMINAR
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_raw.csv')
+
+df.dropna(subset=['total play'], inplace=True)
+# escribe tu código aquí
+
+print(df.isna().sum())
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Ejercicio 1
+Vamos a trabajar con un DataFrame que contiene datos de producción de petróleo de diferentes pozos. Algunos pozos no reportan valores de producción en ciertos periodos y necesitamos rellenar estos valores ausentes para realizar un análisis correcto.
+
+El DataFrame tiene las siguientes columnas:
+
+'well_id' : ID del pozo.
+'production_date' : fecha de producción.
+'oil_volume' : volumen de petróleo producido en barriles.
+'gas_volume' : volumen de gas producido en pies cúbicos.
+'region' : región donde se encuentra el pozo.
+'status' : estado del pozo.
+Identifica las columnas con valores ausentes (NaN) y reemplázalos con los siguientes valores:
+
+Reemplaza los valores NaN en la columna 'oil_volume' con 0 (indica que no se produjo petróleo ese día).
+Reemplaza los valores NaN en la columna 'status' con el string 'unknown'.
+Después de realizar los reemplazos, muestra la cantidad de valores ausentes en cada columna usando isna().sum() para confirmar que los cambios se han aplicado correctamente.
+
+import pandas as pd
+
+# DataFrame de la producción de petróleo
+data = {
+    'well_id': ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'],
+    'production_date': ['2024-01-01', '2024-01-01', '2024-01-01', '2024-01-02', '2024-01-02', '2024-01-02'],
+    'oil_volume': [100, None, 200, 300, None, None],
+    'gas_volume': [1000, 800, 950, 1100, 850, 900],
+    'region': ['North', 'North', 'South', 'South', 'West', 'West'],
+    'status': ['active', None, 'active', 'inactive', None, 'active']
+}
+
+df = pd.DataFrame(data)
+columns_to_replace=['oil_volume']
+for col in columns_to_replace:
+    df[col].fillna(0, inplace=True)
+    
+columns_to_replace=['status']
+for col in columns_to_replace:
+    df[col].fillna('unknown', inplace=True)
+# escribe tu código aquí
+
+print(df.isna().sum()) # escribe tu código aquí
+print(df)
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Ejercicio 2
+Vamos a eliminar las filas con valores ausentes en la columna 'oil_volume' ya que se ha decidido que no es relevante para el análisis actual.
+
+Elimina todas las filas con valores ausentes (NaN) en la columna 'oil_volume'.
+Después de realizar la eliminación, muestra la cantidad de valores ausentes en cada columna.
+
+import pandas as pd
+
+# DataFrame de la producción de petróleo
+data = {
+    'well_id': ['W1', 'W2', 'W3', 'W4', 'W5', 'W6'],
+    'production_date': ['2024-01-01', '2024-01-01', '2024-01-01', '2024-01-02', '2024-01-02', '2024-01-02'],
+    'oil_volume': [100, None, 200, 300, None, None],
+    'gas_volume': [1000, 800, 950, 1100, 850, 900],
+    'region': ['North', 'North', 'South', 'South', 'West', 'West'],
+    'status': ['active', None, 'active', 'inactive', None, 'active']
+}
+
+# Crear el DataFrame
+df = pd.DataFrame(data)
+
+# Eliminar filas con valores ausentes en la columna 'oil_volume'
+# escribe tu código aquí
+df.dropna(subset=['oil_volume'], inplace=True)
+
+# Mostrar la cantidad de valores ausentes en cada columna después de la eliminación
+print("Valores ausentes después de la eliminación:")
+# escribe tu código aquí
+print(df.isna().sum())
+# Mostrar las columnas restantes del DataFrame
+print("Columnas restantes:")
+# escribe tu código aquí
+print(df.columns)
+print(df)
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+WEBINAR
+te manda los promedios o diferentes cálculos de las data frame
+.describe()
+# - *.int() - para convertir a entero df['column'].astype(int)
+.astype('Int64')
+
+df.query('past_due_days >=0 and Genre == female')['past_due_days']
+display(df2) #otra forma de presentar los data frame ó tabla
+
+df['Genre'].value_counts(normalize=True) #porcentaje
+df['Genre'].value_counts(normalize=False) #Conteo
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+DATOS DUPLICADOS
+
+print(df.duplicated()) 
+print(df.duplicated().sum())
+
+Para borrar:
+df=df.drop_duplicates(); df.drop_duplicates(inplace=True)
+luego
+
+print(df.head())
+
+df=df.drop_duplicates().reset_index()
+     .drop_duplicates().reset_index(drop=True)
+
+#este es parecido como el ejercicio Sprint 3
+
+print(tennis['name'].nunique())
+tennis['name']=tennis['name'].replace('Roger Federerr' , 'Roger Federer') 
+
+"Como siempre, pasar inplace=True produce el mismo resultado sin necesidad de reasignación."
+tennis['name'].replace('Roger Federerr' , 'Roger Federer', inplace=True)
+
+++++++++++++++++++++++++
+FUNCION:
+
+def replace_wrong_values(df, column, wrong_values, correct_value): 
+
+# pasar una lista de valores incorrectos y un string con el valor correcto en la entrada de la función
+
+    for wrong_value in wrong_values: 
+
+# un bucle sobre nombres mal escritos
+
+        df[column] = df[column].replace(wrong_value, correct_value) 
+# llamar a replace() para cada nombre incorrecto
+
+    return df # devolver el DataFrame modificado
+
+duplicates = ['Roger Federerr', 'Roger Fedrer'] # una lista de nombres mal escritos
+name = 'Roger Federer' # el nombre correcto
+tennis = replace_wrong_values(tennis, 'name', duplicates, name) # llamar a la función, replace() se llamará dos veces
+print(tennis) # el nuevo DataFrame sin duplicados
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+EJERCICIO 1
+
+import pandas as pd
+
+# Carga de datos
+df = pd.read_csv('/datasets/music_log_raw.csv')
+
+# Número de duplicados al inicio
+print('Número de filas duplicadas (Inicio): ',df.duplicated().sum())
+
+# Eliminar duplicados y reseteo de índices a nivel de filas
+# tu código va aquí
+
+df=df.drop_duplicates().reset_index(drop=True)
+
+print('Número de filas duplicadas (Final): ', df.duplicated().sum())
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ # Encontrar valores únicos en la columna “genre” y 
+# asignarlos a la variable “generos_unicos. 
+generos_unicos = df['genre'].unique()
+
+¿Qué hace .nunique()?
+El método .nunique() cuenta cuántos valores únicos hay en una columna.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+# Reemplaze los valores ‘hard-n-heavy'` por `"hard'n'heavy"`.   
+# Tu código va aquí 
+df['genre']=df['genre'].replace('hard-n-heavy' , "hard'n'heavy)
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+AGRUPAR
+
+groupby(by=)
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_processed.csv')
+#print(df.head())
+genre_groups = df.groupby('genre')['genre'].count()  # escribe tu código aquí
+#exo_number = exoplanet.groupby('discovered')['radius'].count()
+print(genre_groups) # escribe tu código aquí)
+
+genre_groups = df.groupby('genre')['total_play'].sum()
+
+df.groupby('sex').size()
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+import pandas as pd
+
+# Cargar el archivo CSV
+digimon_data = pd.read_csv('/datasets/DigiDB_digimonlist.csv')
+#print(digimon_data.head())
+#print(digimon_data.columns)
+#print(digimon_data.info())
+# Agrupar los datos
+grouped_stage_count =  digimon_data.groupby('Stage')['Digimon'].count() # escribe tu código aquí
+grouped_stage_sum = digimon_data.groupby('Stage')['Lv 50 HP'].sum() # escribe tu código aquí
+grouped_stage_mean = digimon_data.groupby('Stage')['Lv50 Spd'].mean() # escribe tu código aquí
+
+# Mostrar los resultados
+print('Distribución de los Digimons', '\n',grouped_stage_count,'\n')
+print('Total de Salud', '\n',grouped_stage_sum, '\n',)
+print('Promedio Nivel de Velocidad', '\n',grouped_stage_mean)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+El método sort_values() en pandas es una poderosa herramienta para ordenar valores
+
+ascending= indica el orden al realizar el ordenamiento. Su valor predeterminado es True. Para ordenar 
+print(exo_small_14.sort_values(by='radius', ascending=False))
+los datos en orden descendente, establece este parámetro en False.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+df = pd.read_csv('/datasets/music_log_processed.csv')
+#print(df.columns)
+#print(df.info())
+#exo_small_14 = exo_small_14[exo_small_14['discovered'] == 2014]
+#print(exo_small_14.sort_values(by='radius', ascending=False))
+metal_ordenado=df[df['genre'] == 'metal']
+metal_ordenado=metal_ordenado.sort_values(by='total_play',ascending=False)
+print(metal_ordenado.head(10)) #Escribe tu código aquí
+
+OTRO EJEMPLO
+print(df['genre'].value_counts(ascending=True))
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+CONTAR VALOR AUSENTE
+
+.info()
+¿Qué significan int64(2) y object(2)?
+Estos aparecen cuando usas df.info() y te muestran:
+
+1. El tipo de dato
+2. Cuántas columnas tienen ese tipo (número entre paréntesis)
+loc
+
+Desglosando cada uno:
+### int64(2)
+- int64 = Números enteros (integers) de 64 bits
+- (2) = Hay 2 columnas con este tipo de dato
+
+### object(2)  
+- object = Texto/cadenas de caracteres (strings)
+- (2) = Hay 2 columnas con este tipo de dato
+++++++++++++++++++++++++++++++++++++
+
+
+El operador ~ invierte los valores booleanos generados por isna(). Mientras df['columna'].isna() devuelve True para valores ausentes, ~df['columna'].isna() devuelve True para valores presentes. 
+++++++++++++++++++ ++++++++++++++++++
+
+Vamos a desglosar estas líneas de código:
+
+Extraemos la columna 'source' utilizando df_logs['source'].
+A continuación, le aplicamos el método isna() para obtener una serie de booleanos que indican la ausencia de valores: df_logs['source'].isna().
+Utilizamos esta serie de booleanos para filtrar el DataFrame original, extrayendo solamente las filas en las que 'source' tiene valores ausentes.
+Por último, imprimimos la tabla resultante.
+++++++++++++++++++ ++++++++++++++++++
+
+Ten en cuenta que establecer keep_default_na=False convierte todos los valores ausentes en strings vacíos, incluso para las columnas numéricas
+df_logs = pd.read_csv('/datasets/visit_log.csv', keep_default_na=False)
+
+++++++++++++++++++ ++++++++++++++++++
+
+¿Qué está pasando?
+Cuando filtras un DataFrame, debes usar la sintaxis correcta para obtener otro DataFrame como resultado.
+
+La sintaxis correcta para filtrar:
+# Para filtrar filas donde 'region' es igual a 'North'
+north_data = sales_data[sales_data['region'] == 'North']
+El patrón debe ser:
+variable = dataframe[dataframe['columna'] == 'valor']
+
+Si no hay valores atípicos significativos, calcula la media utilizando el método mean().
+Si tus datos tienen valores atípicos significativos, calcula la mediana utilizando el método median().
+Reemplaza los valores ausentes con la media o la mediana utilizando el método fillna().
+
+¿Qué significa {desktop_avg:.2f}?
+desktop_avg
+La variable que contiene el promedio:
+Separador para las opciones de formato .2f
+Formato de número: .2 = mostrar 2 decimales
+f = formato de número flotante (float)
+++++++++++++++++++ ++++++++++++++++++
+
+Técnica 1
+Podemos utilizar el método duplicated() junto con sum() para obtener el número de valores duplicados.
+Técnica 2
+Llama al método value_counts(). Este método identifica todos los valores unívocos en una columna y calcula cuántas veces aparece cada uno. Los registros con más duplicados se encuentran al inicio de la lista.
+
+.str
+Observa que después de df['col_1'], tenemos .str, que nos permite aplicar métodos de string directamente a la columna. Esto es exactamente lo que hay que hacer para poder aplicar el método lower() en el siguiente paso.
+NOTA:Ten en cuenta que si quieres sustituir la columna original por una nueva en la que todas las letras estén en minúsculas, tendrás que volver a hacer la asignación.
+EJEMPLO 1
+import pandas as pd
+
+df_stock = pd.read_csv('/datasets/phone_stock.csv')
+
+df_stock['item_lowercase']= df_stock['item'].str.lower() # escribe tu código aquí
+
+print(df_stock.head()) # escribe tu código aquí)
+++++++++++++++++++
+apple = df_stock['count'][df_stock['item_lowercase'] == 'apple iphone xr 64gb'].sum() # completa esta línea de código
+samsung = df_stock['count'][df_stock['item_lowercase'] == 'samsung galaxy a30 32gb'].sum() # completa esta línea de código
+
+print("Número total de teléfonos Apple:", apple)
+print("Número total de teléfonos Samsung:", samsung)
+
+++++++++++++++++++
+ELIMINA FILAS
+Ahora elimina las filas con teléfonos duplicados llamando a drop_duplicates() en df_stock. Necesitamos eliminar filas únicamente en función de la columna item_lowercase', así que asegúrate de utilizarla como valor para el parámetro subset=.
+
+Recuerda que después de eliminar los duplicados, tenemos que llamar al método reset_index() con el parámetro drop=True. Esto nos permite arreglar la indexación y eliminar el índice antiguo.
+
+Por cierto, ¡puedes hacer todo esto con una sola línea de código! Puede ser un poco difícil, pero intenta encontrar la manera de hacerlo.
+
+El resultado final debería asignarse de nuevo a df_stock. Imprime las primeras filas del df_stock cuando hayas terminado.
+import pandas as pd
+
+df_stock = pd.read_csv('/datasets/phone_stock.csv') #la clave esta en identificar el la función subset= y donde va; lo mismo para reset_index(drop=True) integrando el drop=True y donde va
+df_stock['item_lowercase'] = df_stock['item'].str.lower()
+
+df_stock = df_stock.drop_duplicates(subset='item_lowercase').reset_index(drop=True) 
+print(df_stock) 
++++++++++
+# En lugar de escribir el número directamente, usarás la variable apple. Para el modelo Samsung, el proceso es igual, pero usando la condición correspondiente y la variable samsung.
+
+Tu tarea:
+Actualiza el valor de la columna 'count' en la fila con índice 0 (modelo Apple) y en la fila con índice 3 (modelo Samsung), usando loc[] y las variables apple y samsung.
+Usa loc[] para hacerlo y asigna los valores de las variables apple y samsung.
+
+df_stock.loc[0, 'count'] = apple
+df_stock.loc[3, 'count'] = samsung
+print(df_stock)
+++++++++++++++++++++++++++++
+CUESTIONARIO
+La función fillna() solo sustituye los valores ausentes por el marcador de posición NaN en el conjunto de datos e ignorará los strings vacíos.
+
+La función replace() al ser llamada en una columna de nuestro DataFrame nos permite cambiar un valor por otro. Recuerda que la sintaxis es replace(old_value, new_value).
+
+La mediana es una buena estimación del valor esperado cuando los datos están muy sesgados. La razón es que no está tan distorsionada por los valores atípicos como la media.
+
+++++++++++++++++++++++++++
+Índices en DataFrames y Series
+INDEX
+
+Index (índice): un componente de un Series o DataFrame, accesible mediante el atributo index.
+Indexing (indexación): el proceso de acceder a los valores de un Series o DataFrame utilizando sus índices.
+
+df.loc[index_value, col_name]
+
+A diferencia de loc[], iloc[] funciona con la indexación 0 normal de Python que te es familiar. De la misma manera que con loc[], podemos acceder a múltiples filas y/o columnas con iloc[] pasándole listas de sus posiciones o utilizando el slicing. Así es como podemos conseguir el mismo resultado que obtenemos.
+
+filtered_df = df.loc[['state 1','state 3'],['flower','insect']] # escribe tu código aquí hay que colocar el nombre de las filas y el nombre de las columnas entre corchetes separados por comas
+
+filtered_df = df.loc['state 2':,'insect']
+Regla práctica:
+Sin corchetes → 'insect' → Series
+Con corchetes → ['insect'] → DataFrame
+
+df = df.set_index('state') #NOTA: El precódigo ya crea el DataFrame por ti y establece la columna 'state' como índice, así que asegúrate de usar los nombres de los estados como valores del índice en loc[].
+
+++++++++++++++++++++++++++
+
+Filtrado mediante el método isin()
+comprueba si los valores de una columna coinciden con alguno de los valores de otra matriz, como una lista o un diccionario.
+df['platform'].isin(handhelds)
+
+print(df.query('jp_sales>1')[['name' , 'jp_sales']]) # Escribe tu código aquí)
+
+OTRA OPCION
+df.query('year_of_release in [2006, 2007, 2008]')
+
+EJERCICIO
+EXPLICACION 
+query('jp_sales > 1') → filtra las filas donde las ventas en Japón son mayores a 1
+[['name', 'jp_sales']] → selecciona solo esas dos columnas
+print() → imprime el resultado
+
+print(df.query("platform not in @handhelds")[['name' , 'platform']])
+
+📌 Ventaja de query():
+El código se ve más limpio
+Es muy usado cuando las condiciones son claras y legibles
+
+
+Piénsalo así: cuando usas df['name'], le estás diciendo a pandas "dame LA columna 'name'". Pero cuando usas df[['name', 'platform']], le estás diciendo "dame ESTAS columnas como una lista".
+
+Los dobles corchetes le indican a pandas que:
+
+El corchete exterior [] es para la indexación del DataFrame
+El corchete interior [] contiene la lista de columnas que quieres
+
+Recuerda que puedes usar tanto in como not in. Además, observa cómo la variable handhelds es externa al DataFrame, tenemos que precederla con el símbolo @ en nuestro string de consulta, de lo contrario pandas intentará encontrar una columna llamada 'handhelds' y nos arrojará un error cuando no la encuentre.
+
+CON .isin()
+cols = ['name', 'genre']
+s_genres = ['Shooter', 'Simulation', 'Sports', 'Strategy']
+df_filtered = df[~df['genre'].isin(s_genres)][cols]
+¡¿No es genial que también podamos usar isin() para buscar valores que no están en la lista?!
+
+CON .query()
+df_filtered=df.query("genre not in @s_genres")[cols]
+++++++++++++++++++++++++++
+@our_list" #Para averiguar si los valores de la columna 'a' están en la lista escribiremos esa consulta
+
+"a in @our_dict.values()" #Para comprobar la presencia de valores de la columna 'a' entre los valores del diccionario, tenemos que utilizar el método values()
+
+"a in @our_series" Para comprobar la presencia de valores de la columna 'a' entre los valores del diccionario, tenemos que utilizar el método values()
+
+La consulta "a in @our_df.a1" comprueba si algunos valores de la columna 'a' de df están presentes en la columna 'a1' de our_df.
+
+++++++++++++++
+print(df.query("c in @our_series.index"))
+**Hint** Para filtrar el DataFrame `df` usando los valores del índice de `our_series`, puedes usar el método `query()` y crear una consulta que compare la columna `'c'` con el índice de `our_series`. Recuerda que debes hacer referencia al índice de `our_series` con `@our_series.index` dentro de la consulta.
+
+¿Por qué no .values()?
+.values() se usa con diccionarios para extraer valores
+categorias_deseadas es una lista, no un diccionario
+Las listas ya contienen los valores directamente
+
+ventas_filtradas = ventas.query("producto in @productos_más_vendidos") # Escribe tu código aquí
+
+CONDICIONES:
+& and, 
+| or
+~ not
+EJEMPLO de query con condiciones multiples
+((df['critic_score'] >= 90) | (df['user_score'] >= 9)) & (df['genre'].isin(['Role-Playing', 'Strategy', 'Puzzle']))
+
++++++++++++EJEMPLO CRITICO++++++++++++
+import pandas as pd
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+df['user_score'] = pd.to_numeric(df['user_score'], errors='coerce')
+
+developers = ['SquareSoft', 'Enix Corporation', 'Square Enix']
+cols = ['name', 'developer', 'na_sales', 'eu_sales', 'jp_sales']
+
+# Incopora los cambios necesario para reflejar las nuevas restricciones
+q_string = "jp_sales > 0 and na_sales > 0 and eu_sales > 0 and jp_sales > (na_sales + eu_sales) and developer in @developers" 
+ 
+df_filtered = df.query(q_string)[cols]
+print(df_filtered ) 
+
++++++++++++EJEMPLO CRITICO++++++++++++
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+WHERE
+Conclusión
+Usa replace() cuando quieras cambiar valores específicos sin condiciones adicionales.
+
+Usa where() cuando necesites hacer cambios condicionales más flexibles. También podemos utilizar where() para modificar más de una columna a la vez. Antes de mostrarte cómo funciona, vamos a poner a prueba tu comprensión de where() en el siguiente quiz.
+
+EJERCICIO 1
+genres = ['Puzzle' , 'Strategy'] # escribe tu código aquí
+df['genre'] = df['genre'].where(~df['genre'].isin(genres), 'Misc') 
+# escribe tu código aquí
+
+print(df['genre'].value_counts(ascending=True)) #Llama el método value_counts() e imp los resultados en orden ascendente para contar cuántas veces aparece cada valor de la columna XX. 
+
+EJEMPLO 1
+rare_publishers = ['Red Flagship', 'Max Five', '989 Sports']
+df['publisher'] = df['publisher'].where(~df['publisher'].isin(rare_publishers), 'other')
+
+print(df[df['publisher'] == 'other'].iloc[:,1:5])
+
+INSIDE EXAMEN
+Si quieres que el índice del DataFrame sea la columna client_id, tienes dos formas correctas de hacerlo.
+Opción 1: Usar set_index() (la más común después de cargar el CSV)
+df = df.set_index('client_id') #Esto establecerá los valores en el índice de los valores de la columna client_id y eliminará la columna client_id original.
+
+Podemos crear una condición para comprobar si el year_released de un videojuego es un valor ausente, y si es realmente un valor ausente, devolverá un índice lógico. Se puede utilizar el índice lógico con loc[] para sustituir los valores ausentes de year_released por alguna constante.
+df.loc[df['name'] == 'Tetris', 'year_released'] = 1984
+
+where() funciona como la declaración if-then. Podemos establecer una condición para comprobar si el year_released (año de lanzamiento) de un videojuego es un valor ausente y, si la condición es verdadera, sustituir los valores ausentes de year_released por una constante.
+df['year_released'] = df['year_released'].where(~((df['name'] == 'Tetris') & (df['year_released'].isna())),1984)
+
++++++++++++++++++++
+Etapa 3.3. groupby
+Agrupa los datos por día de la semana y cuenta cuántas canciones se reprodujeron los lunes y viernes.
+# Calcula las canciones reproducidas en cada uno de los dos días
+
+day_filtered = df[(df['day'] == 'Monday') | (df['day'] == 'Friday')]
+day_filtered.groupby('day')['track'].count()
+
+# Declara la función number_tracks() con dos parámetros: day= y city=.
+def number_tracks(day, city):
+    # Almacena las filas del DataFrame donde el valor en la columna 'day' es igual al parámetro day=
+    day_filtered= df[df['day'] == day]
+    # Filtra las filas donde el valor en la columna 'city' es igual al parámetro city=
+    city_filtered= day_filtered[day_filtered['city'] == city]
+    # Extrae la columna 'user_id' de la tabla filtrada y aplica el método count()
+    result = city_filtered['track'].count()
+    # Devuelve el número de valores de la columna 'user_id'
+    return result
+
+# El número de canciones reproducidas en Springfield el lunes
+number_tracks('Monday', 'Springfield')
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+corregir esos errores usando astype() De pandas te permite convertir tipos de datos. Convierte la columna StockCode de Object a int. Al usarlo, debes especificar entre paréntesis el tipo de datos al cual deseas convertirlo. puede convertir strings a números, solo si el formato del string coincide exactamente con el tipo de datos al que estás convirtiendo. 
+
+to_numeric().  df['col1'] = pd.to_numeric(df['col1'])   si hace dichas conversiones. La función proporciona el conveniente parámetro errors. Al establecer el parámetro errors como 'coerce', todos los valores no válidos serán reemplazados por NaN.
+
+errors=  te permite decidir qué hacer si pandas encuentra un valor que no puede convertir.
+errors='raise' (por defecto): se detiene y lanza un error (igual que astype()).
+errors='coerce': reemplaza los valores no numéricos con NaN (muy útil para limpieza de datos).
+errors='ignore': deja los valores originales sin intentar convertirlos.
+
+#1. Convierte la columna `'UnitPrice'` de `object` a `float`
+df['UnitPrice'] = pd.to_numeric(df['UnitPrice'],errors='coerce')
+
+
+np.array_equal(array1, array2)   Esta funcion hace parte de NumPy. Imagina que tienes dos listas de números y quieres saber si son exactamente iguales.
+print(np.array_equal(df['col1'], df['col1'].astype('int')))  comprueba si es seguro convertir 'col1' con np.array_equal
+
+import pandas as pd #Importas librerías pandas
+import numpy as np #Importas librerías numpy
+
+resultado = np.array_equal(df['Quantity'], df['Quantity'].astype('int')) # Compare la misma columna para convertir y arraja true.
+
+print(resultado)
+
+to_datetime()   Este método transforma textos con formato de fecha
+format='%Y-%m-%dT%H:%M:%SZ'
+%Y: año con 4 dígitos (2010)
+%m: mes (12)
+%d: día (17)
+%H: hora en 24 horas (12)
+%M: minutos (38)
+%S: segundos (00)
+La letra T y la Z son parte del texto y deben coincidir exactamente
+datetime_date = pd.to_datetime(string_date, format='%Y-%m-%dT%H:%M:%SZ')
+EJEMPLO:
+string_date = '5/13/13 12:04:00'
+fecha = pd.to_datetime(string_date, format='%m/%d/%y %H:%M:%S') 
+
+Solo cambio tipo de fecha.
+users['reg_date'] = pd.to_datetime(users['reg_date'])
+
+import pandas as pd
+position = pd.read_csv('/datasets/position.csv')
+position['timestamp'] = pd.to_datetime(position['timestamp'], format='%Y-%m-%dT%H:%M:%S')
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+print(df['InvoiceDate'][0].day) #Funciona porque estás accediendo al día un solo valor dentro de la columna 'InvoiceDate', específicamente al valor en el índice 0. 
+
+df['Day'] = df['InvoiceDate'].dt.day #La solución: usa .dt para acceder a los componentes de una columna datetime
+print(df[['InvoiceDate', 'Day']].head(5))
+
+¿Qué más puedes extraer con .dt?
+Pandas te permite acceder a muchos otros atributos de las fechas usando .dt, como:
+
+.dt.year → año
+.dt.month → mes
+.dt.day → día
+.dt.hour → hora
+.dt.minute → minuto
+.dt.weekday → día de la semana (0 = lunes, 6 = domingo)
+.dt.date → solo la fecha, sin la hora
+
+Husos horarios
+Es decir  .dt.tz_localize()  te permite asignar una zona horaria a una columna datetime para que tus datos "tengan conocimiento" de su zona horaria. .dt.tz_convert() te permite convertir una columna "con conocimiento de su zona horaria" en una zona horaria distinta.
+df['InvoiceDate'] = df['InvoiceDate'].dt.tz_localize('UTC')
+print(df['InvoiceDate'].head())
+
+dt_toronto = position['timestamp'].dt.tz_localize('America/Toronto') # escribe tu código aquí
+print(dt_toronto.head())
+
+En el machine learning, al proceso de crear nuevas columnas mediante las columnas originales en el conjunto de datos se le llama ingeniería de características. Crear nuevas variables a partir de las existentes. En el aprendizaje automático, el proceso de creación de nuevas columnas mediante el procesamiento de datos de las columnas originales del dataset se llama ingeniería de características. Las nuevas columnas tienen por objeto ayudar a revelar señales útiles del dataset a los algoritmos de aprendizaje automático, lo que mejora la calidad general del modelo.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+EJERCICIO 1
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+
+df['average_sales'] = df[['na_sales','eu_sales','jp_sales']].mean(axis=1) # axis=1 le dice a pandas que calcule el promedio por FILA, no por columna.
+df=df.sort_values(by='average_sales', ascending=False) # escribe tu código aquí
+
+# escribe tu código aquí
+print(df.head())
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+método apply()
+Para crear una columna de categoría de época usando nuestra función personalizada era_group(), necesitaremos llamar al método apply(), el cual toma valores de una columna DataFrame y les aplica una función.
+import pandas as pd
+
+<<< EJEMPLO 1 >>>
+def era_group(year):
+    """
+    La función devuelve el grupo de época de los juegos de acuerdo con el año de lanzamiento usando estas reglas:
+    —'retro'   para año < 2000
+    —'modern'  para 2000 <= año < 2010 #Puedes poner la variable 
+    —'recent'  para año >= 2010
+    —'unknown' para buscar valores año (NaN)
+    """
+
+    if year < 2000:
+        return 'retro'
+    elif year < 2010:
+        return 'modern'
+    elif year >= 2010:
+        return 'recent'
+    else:
+        return 'unknown'
+
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+
+df['era_group'] = df['year_of_release'].apply(era_group)
+print(df.head())
+
+<<< EJEMPLO 2 >>>
+import pandas as pd
+import numpy as np    #Necesitas importar numpy porque la tarea te pide que pruebes tu función con el valor np.nan como uno de los casos de prueba. np.nan es la forma de representar "Not a Number" (No es un número) en NumPy.
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+
+# escribe aquí la definición de tu función
+def score_group(score):
+    """
+    La función devuelve el grupo de época de los juegos de acuerdo con el año de lanzamiento usando estas reglas:
+    —Devuelve 'low' (bajo) si el valor de score es menor a 60.
+    —Devuelve 'medium' (medio) si el valor de score está entre 60 y 79 inclusive.
+    —Devuelve 'high' (alto) si el valor de score es 80 o mayor.
+    —Devuelve 'no score' (sin puntuación) en cualquier otro caso (por ejemplo, si score no contiene un valor numérico válido o está ausente).
+    """
+
+    if score < 60:
+        return 'low'
+    elif score >60 and score <79:
+        return 'medium'
+    elif score >= 80:
+        return 'high'
+    else:
+        return 'no score'
+# imprime los resultados de llamar a la función con estos inputs en orden: 10, 65, 99, np.nan
+print(score_group(10))
+print(score_group(65))
+print(score_group(99))
+print(score_group(np.nan))
+
+ df['score_categorized'] = df['critic_score'].apply(score_group) #Y así como así, tienes una columna de categoría personalizada que creaste con tu propia función.
+print(df.head()) 
+
+3.Ahora calcula el total de ventas de Norteamérica para cada categoría de critic score (puntuación de crítica).
+
+Para hacerlo, es necesario:
+
+Agrupar por la nueva columna 'score_categorized' utilizando el método groupby().
+Calcular la suma de la columna 'na_sales' del DataFrame agrupado utilizando sum().
+Mostrar el resultado.
+
+df['score_categorized'] = df['critic_score'].apply(score_group)
+
+df_grouped = df.groupby('score_categorized') # escribe tu código aquí
+df_sum = df_grouped['na_sales'].sum() # escribe tu código aquí
+
+print(df_sum)
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+import pandas as pd
+df = pd.read_csv('/datasets/vg_sales.csv')
+df.dropna(inplace=True)
+
+def avg_score_group(row):   # se espera que row sea una sola fila entera del DataFrame. era_sales_group() tiene un parámetro: row
+    critic_score= row['critic_score'] #El parámetro row debe ser un objeto tipo Series de pandas
+    user_score= row['user_score']
+    
+    avg_score = (critic_score + user_score* 10) / 2
+    if avg_score < 60:
+        return 'low'
+    elif 60 <= avg_score < 80:
+        return 'medium'
+    elif avg_score > 80:
+        return 'high'
+  
+
+# parte de prueba a continuación, por favor no la cambies
+
+col_names = ['critic_score', 'user_score']
+test_low  = pd.Series([10, 1.0], index=col_names)
+test_med  = pd.Series([65, 6.5], index=col_names)
+test_high = pd.Series([99, 9.9], index=col_names)
+
+rows = [test_low, test_med, test_high]
+
+for row in rows:
+    print(avg_score_group(row))
+
+# crea las filas de input de prueba aquí
+row=['critic_score' , 'user_score']
+row_1 = pd.Series([66,3.6],index=row)
+row_2 =pd.Series([72,8.1],index=row)
+row_3 =pd.Series([99,9.4],index=row)
+    
+# imprime los resultados de llamar a la función con los input de prueba en orden
+print(avg_score_group(row_1))
+print(avg_score_group(row_2))
+print(avg_score_group(row_3))
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+El método agg() usa un diccionario como entrada donde las claves son los nombres de columnas y los valores correspondientes son las funciones de agregación que quieres aplicarles.
+
+agg_dict = {'critic_score': 'mean', 'jp_sales': 'sum'}
+grp = df.groupby(['platform', 'genre'])
+print(grp.agg(agg_dict))
+
+Método agg(): método utilizado para calcular estadísticas agregadas para cada grupo en un DataFrame agrupado. Pásale un diccionario con ítems de 'column':'function'.
+
+Framework dividir-aplicar-combinar: framework de tratamiento de datos que describe el proceso de dividir un conjunto de datos en grupos, aplicar una función a cada grupo y, a continuación, combinar los resultados en una única estructura de datos.
+
+EJEMPLO 1 .agg()
+import pandas as pd
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+df['total_sales'] = df['na_sales'] + df['eu_sales'] + df['jp_sales']
+
+grp = df.groupby('genre')
+
+agg_dict = {'total_sales': 'sum', 'na_sales': 'mean' , 'eu_sales':'mean', 'jp_sales': 'mean'} # escribe aquí tu diccionario con cuatro tuplas, una por cada variable
+
+genre = grp.agg(agg_dict)# utiliza aquí la función agg
+
+# muestra aquí los resultados
+print(genre)
+
++++++++++++++++++++++++++++++++++++++++++++++++++
+#Con pivot
+index=: la columna cuyos valores se convierten en índices en la tabla dinámica;
+columns=: la columna cuyos valores se convierten en columnas en la tabla dinámica;
+values=: la columna cuyos valores queremos agregar en la tabla dinámica;
+aggfunc=: la función de agregación que queremos aplicar a los valores en cada grupo de filas y columnas.
+
+pivot_data = df.pivot_table(index='genre',
+                            columns='platform',
+                            values='eu_sales',
+                            aggfunc='sum'
+                           )
+print(pivot_data)
+
+ó
+
+#Con groupby()
+df.dropna(inplace=True)
+
+groupby_data = df.groupby(['genre', 'platform'])['eu_sales'].mean()
+print(groupby_data)
+
+EJEMPLO 2
+import pandas as pd
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+df = df[df['year_of_release'] >= 2000]
+
+df_pivot = df.pivot_table(index='genre',
+                            columns='year_of_release',
+                            values='jp_sales',
+                            aggfunc='mean'
+                           )
+print(df_pivot)
+
+NOTA:
+La función groupby(), cuando se utiliza con funciones de agregación, suele producir resultados en el formato ‘largo’ (un Series por cada función de agregación), mientras que pivot_table() puede producir resultados en el formato ‘ancho’ (muchos Series por cada función de agregación).
+++++++++++++++++++++++++++++++++++++++++++++++
+Concatenar
+Combina total_sales y num_pubs por columnas en un DataFrame llamado platforms usando concat(). Cambia los nombres de las columnas en platforms a 'total_sales' y 'num_publishers', respectivamente, luego imprime platforms. Como ambos resultados comparten el mismo índice, podemos unir fácilmente los resultados en un DataFrame usando la función concat() de pandas
+
+concat() puede fusionar DataFrames tanto a lo largo del eje de índices (axis=0) como del eje de columnas (axis=1). Sin embargo, teniendo en cuenta que el parámetro **axis** es 0 por defecto, parece más conveniente utilizar concat() para agrupar verticalmente varios DataFrames (uno encima de otro).
+
+import pandas as pd
+
+df = pd.read_csv('/datasets/vg_sales.csv')
+df['total_sales'] = df['na_sales'] + df['eu_sales'] + df['jp_sales']
+
+total_sales = df.groupby('platform')['total_sales'].sum()
+num_pubs = df.groupby('platform')['publisher'].nunique()
+
+platforms = pd.concat([total_sales, num_pubs], axis='columns') # escribe tu código aquí
+
+# cambia los nombres de las columnas aquí
+platforms.columns = ['total_sales', 'num_publishers']
+# muestra tu resultado
+print(platforms)
+
+La función concat() es más adecuada para agrupar verticalmente los DataFrames. Así lo indica el hecho de que el parámetro **axis** sea 0 por defecto.
+++++++++++++++++++++++++++++++++++++++++++++++
+
+merge() puede fusionar DataFrames a lo largo del eje del índice o del eje de la columna (dependiendo de los nombres de índices y columnas que se pasen en los parámetros left_on y right_on), pero se utiliza sobre todo para fusionar dos DataFrames basados en valores de columnas (o índices) comunes.
+
+Unión interna
+Usemos el método merge() para combinar entradas que tienen los mismos autores. merge() El nombre de la columna en la que se realizará la fusión se pasa al parámetro on=, en este caso, 'author':
+
+La función merge() es más adecuada para ‘coser’ los DataFrames horizontalmente.
+
+Unión externa
+Una unión externa (outer merge) se diferencia de una unión interna en que todos los valores en la columna especificada se conservan de ambos DataFrames originales, pero el DataFrame fusionado tiene valores ausentes donde no hay ninguna coincidencia.
+
+Unión izquierda
+El último tipo de unión que nos gustaría discutir es la unión izquierda (left merge), que podemos realizar pasando how='left' a merge(). En una unión izquierda, todos los valores del DataFrame izquierdo (en el que llamamos merge()) están presentes en el DataFrame fusionado. Los valores del DataFrame derecho (el que pasamos como entrada a merge()) solo se conservan para los valores que coinciden con la columna especificada en el DataFrame izquierdo.
+
+Unión derecha
+Ten en cuenta que también existe una unión derecha (right merge, how='right'). Sin embargo, funciona de manera idéntica a una unión izquierda, excepto que el DataFrame combinado conserva todos los valores del DataFrame derecho en vez del izquierdo.
+
+Método drop(): elimina una columna de un DataFrame utilizando el parámetro axis='columns'.
+
+En cambio, la función merge() tiene los parámetros left_on= y right_on= que puedes usar en lugar de on= si las columnas tienen nombres diferentes.
+
+con columnas diferente, Ejercicio:
+import pandas as pd
+
+df_members = pd.read_csv('/datasets/new_members.csv') #DataFrame izquierdo
+df_orders  = pd.read_csv('/datasets/recent_orders.csv') #DataFrame derecho
+
+df_merged = df_members.merge(df_orders, left_on='id',right_on='user_id',suffixes=('_member', '_order')) # escribe tu código aquí
+print(df_merged.columns)
+
+COMO BORRO:
+# escribe tu código aquí
+df_merged=df_merged.drop('user_id', axis='columns')
+print(df_merged)
+
+++++++++++++++++++++++++++++++++++++++++++++++
+Matplotlib #Librería para gráficos
+plot() y plt.show()
+import pandas as pd
+from matplotlib import pyplot as plt
+
+En algunos entornos de desarrollo, como Jupyter notebooks, no necesitas usar plt.show() para mostrar tu gráfica
+
+También podemos gestionar el tamaño de nuestra gráfica con el parámetro figsize= (tamaño de la gráfica). El ancho y el alto en pulgadas se pasan como una lista: figsize=[width, height]
+
+Por ejemplo, cuando queremos mostrar tanto líneas como puntos, podemos usar style='o-':
+
+Python o Jupyter notebook. Python sabe en qué formato guardar el archivo según la extensión en tu entrada de string para savefig()
+
+df.plot(x='b',
+        y='a',
+        title='A vs B',
+        style='o',
+        xlabel="Hola, soy B",
+        ylabel="Hola, soy A")
+
+plt.show()
+
+Es importante mencionar que hay una forma alternativa de configurar las etiquetas, para ambos ejes X y Y. En lugar de especificar xlabel= y ylabel= en el método plot(), podemos configurar las etiquetas a través de plt.xlabel() y plt.ylabel(). Así es como se hace:
+
+import pandas as pd
+from matplotlib import pyplot as plt
+
+df = pd.DataFrame({'a':[2, 3, 4, 5], 'b':[4, 9, 16, 25]})
+
+df.plot(x='b', #método de pandas que prepara la imagen con los datos.
+        y='a',
+        title='A vs B', # Parámetro para establecer el título del gráfico.
+        style='o', # parámetro para cambiar el estilo de marcador del gráfico.
+        legend=False)
+
+plt.xlabel("Hola, soy B") # configurando la leyenda x # Parámetros para establecer las etiquetas de los ejes.
+plt.ylabel("Hola, so A") # configurando la leyenda y # Parámetros para establecer las etiquetas de los ejes.
+plt.show() #Función de la librería pyplot de Matplotlib que presenta la imagen al usuario.
+
+grid=: parámetro para agregar líneas de cuadrícula.
+figsize=: parámetro para agregar el tamaño de la gráfica.
+legend=: parámetro para agregar o eliminar la leyenda.
+
+df.plot(x='b',
+        y='a',
+        title='A vs B',
+        style='o',
+        xlabel="Hola, soy B",
+        ylabel="Hola, soy A",
+	figsize=[10, 4])
+
+plt.show()
+
+++++++++++++++++++++++++++++++++++++++++++
+EJERCIO COMPLETO
+import pandas as pd
+from matplotlib import pyplot as plt
+
+df = pd.DataFrame({'a':[2, 3, 4, 5], 'b':[4, 9, 16, 25], 'c':[1, 3, 6, 10]})
+
+df.plot(x='c',
+        y='a',
+        title='A vs C',
+        style='*',
+        color='hotpink', figsize=[5, 5],
+        xlim=[0,12], ylim=[1,6],
+        xlabel="C",
+        ylabel="A") # escribe tu código aquí
+
+plt.show()
+++++++++++++++++++++++++++++++++++++++++++
+
+Recapitulemos. Esto es lo que hemos visto hasta ahora:
+
+sort_values(): ordena los datos por la columna que se pasó.
+style='o': crea un gráfico de dispersión marcando explícitamente cada punto de datos con un círculo.
+kind='scatter': crea un gráfico de dispersión usando el método predeterminado plot.
+alpha= establece la transparencia de los puntos en el gráfico al valor especificado.
+
+import pandas as pd
+from matplotlib import pyplot as plt
+
+df = pd.read_csv('/datasets/height_weight.csv')
+df.plot(x='height', y='weight', kind='scatter')
+plt.show()
+
+import pandas as pd
+from matplotlib import pyplot as plt
+
+df = pd.read_csv('/datasets/height_weight.csv')
+
+df.plot(x='age', y='height', kind='scatter', 
+        title='Adult heights',
+        alpha=0.36, 
+        figsize=[8, 6],
+        xlabel="Age / years",
+        ylabel="Height / inches") # escribe tu código aquí
+
+plt.show()
+
+++++++++++++++++++++++++++++++++++++++++++
+CORRELACION
+Puedes calcular el coeficiente de correlación de Pearson usando el método corr().
+
+scatter_matrix() permite comprobar visualmente cualquier correlación compleja y corr() permite obtener estimaciones objetivas de las correlaciones.
+
+En pandas, puedes calcular el coeficiente de correlación de Pearson usando el método corr(). Para hacerlo, aplícalo a la columna con la primera variable, y pasa la columna con la segunda variable como un parámetro.
+ah_corr
+df['height'].corr(df['weight'])
+EJEMPLO 2
+
+ah_corr = df['height'].corr(df['age']) # escribe tu código aquí
+print(ah_corr)
+
+Llamar al método corr() en todo el DataFrame.
+ah_corr = df.corr()
+
+
+plotting.scatter_matrix()
+
+corr_mat = df.corr()
+male_corr = corr_mat.loc['male'].drop('male')
+++++++++++++++++++++++++++++++++++++++++++++++
+
+df.plot(x='date',
+        y='open',
+        legend=False,
+        title='Starbucks market open',
+        xlabel='Date',
+        ylabel='Share price / USD',
+        rot=45) #Rota los títulos de la 	leyenda de abajo en el eje X.
+7e7 # Significa "7 por 10 a la séptima potencia"
+++++++++++++++++++++++++++++++++++++++++++++++
+cols = ['open', 'close']
+
+df.plot(x='date',   y=cols,
+        legend=True,
+        title='Historic SBUX price',
+
+group_state=['or_pop','wa_pop']
+df.plot(x='year', y=group_state,
+        kind='bar',
+        title='Pacific Northwest population growth',
+        xlabel='Year',
+        ylabel='Population (millions)') # escribe tu código aquí
+
+plt.legend(['OR', 'WA'])
++++++++++++++++++++++++++++++++++++++++++++
+hist() #Histogramas
+bins=
+df['height'].hist() #Columna height
+df.hist(column='height', bins=30)
+
+
+import pandas as pd
+#from matplotlib import pyplot as plt
+
+df = pd.read_csv('/datasets/height_weight.csv')
+
+# separa df en dataframes separados según la edad
+df_20s = df[df['age'] < 30] # inserta el filtro aquí]
+df_30s = df[(df['age'] >= 30) & (df['age'] < 40)]
+df_40s = df[df['age']>=40] # inserta el filtro aquí]
+
+# print out the results
+print("La suma de las longitudes del dataframe:",len(df)) # termina esta línea con la suma)
+print("Edad mínima y máxima para df_20s:", df_20s['age'].min(),  df_20s['age'].max()) # termina esta línea con mínimo y máximo)
+print("Edad mínima y máxima para df_30s:", df_30s['age'].min(), df_30s['age'].max()) # termina esta línea con mínimo y máximo)
+print("Edad mínima y máxima para df_40s:", df_40s['age'].min(), df_40s['age'].max()) # termina esta línea con mínimo y máximo)
+
+df_20s['weight'].plot(kind='hist', bins=20, title='Weight / lbs' , ylabel= 'Frequency') # escribe tu código aquí
+
+df_30s['weight'].plot(kind='hist', bins=20, alpha=0.6) # escribe tu código aquí
+df_40s['weight'].plot(kind='hist', bins=20, alpha=0.3) # escribe tu código aquí
+
+plt.legend(['20s', '30s','40s']) # escribe tu código aquí
+
+plt.show()
+
++++++++++++++++++++++++++++++++++++++++++++
+Para construir un diagrama de caja en Python, a menudo recurrimos a la librería Seaborn.
+import seaborn as sns
+un diagrama de caja y bigotes
+import pandas as pd
+
+dataset = pd.Series([1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 5, 5, 6, 6])
+sns.boxplot(dataset)
+
+Calcular la distancia entre cada valor y la media
+
+spacing_all = (data - mean_value).abs()  
+print(spacing_all) # escribe tu código aquí: para cada elemento del dataset, encuentra su distancia a la media
+
+import numpy as np
+la librería NumPy
+la librería pandas va bien para estructuras, NumPy se usa para funciones matemáticas complejas
+La varianza var(): 	variance = np.var(x)
+
+covarianza:
+covariance_matrix = np.cov(x,y)
+
+La desviación estándar 
+el método std() de la librería NumPystandard_deviation = np.std(x)
+standard_deviation = np.sqrt(variance)
+
++++++++++++++++++++++++++++++++++++++++++++
+
+EJERCIO DE PROBABILIDAD
+import pandas as pd
+
+cool_rock = pd.DataFrame(
+    {
+        'Artist': [
+            'Queen',
+            'Queen',
+            'Queen',
+            'Pink Floyd',
+            'Nirvana',
+            'AC/DC',
+            'AC/DC',
+            'Scorpions',
+            'Scorpions',
+            'Scorpions',
+        ],
+        'Song': [
+            'The Show Must Go On',
+            'Another One Bites The Dust',
+            'We Will Rock You',
+            'Wish You Were Here',
+            'Smells Like Teen Spirit',
+            'Highway To Hell',
+            'Back in Black',
+            'Wind Of Change',
+            'Still Loving You',
+            'Send Me An Angel',
+        ],
+    }
+)
+
+desired_artist = 'Queen'
+
+desired_outcomes = len(cool_rock[cool_rock['Artist']==desired_artist]) # escribe aquí el código para encontrar el número de resultados deseados
+total_outcomes = len(cool_rock['Song']) # escribe aquí el código para encontrar el número de resultados totales
+probability = desired_outcomes/total_outcomes # escribe aquí el código para calcular la probabilidad
+print(probability)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Calcular factoriales en Python
+
+la función factorial() del módulo math de la librería estándar de Python
+
+Combinaciones
+el número de combinaciones de k elementos de n opciones posibles
+combinations = factorial(n) / (factorial(k) * factorial(n-k))
+
+DASH PLOTLY
+PLOTLY
+random_state =valor semilla o un numero cualquiera aleatorio
+import plotly.express as px
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Librería NumPy es un ndarray (array N-dimensional)
+np.array()
+
+EJEMPLO 1
+import numpy as np
+data = np.array([1, 3, 5, 7, 11, 13, 17, 19, 23, 317])
+
+umPy puede utilizarse para generar números aleatorios con una distribución especificada, mediante la función normal() del módulo random.
+data = np.random.normal(size = 20)
+print(data)
+
+EJERCICIO:
+import numpy as np
+
+exam_results = np.array([
+        42,  56,  59,  76,  43,  34,  62,  51,  50,  65,  
+        66,  50,  46,  5,  79, 99,  51,  26,  35,   8,  
+        34,  47,  64,  58,  61,  12,  30,  63,  20,  68
+    ])
+
+failed_students = 0 # valor inicial
+
+# crea un bucle para iterar consecutivamente sobre el numero de estudiantes reprobados.
+for calificacion in exam_results:
+
+    # si el peso de la bolsa actual es mayor que la media, aumenta el contador.
+    if calificacion < 20:
+        failed_students += 1
+
+# código para los cálculos
+print('Número de estudiantes reprobados:', failed_students)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Calcular el número de k éxitos de n pruebas. encontrar el número de formas en las que 90 de cada 100 usuarios hacen clic en el banner.
+
+from math import factorial
+
+c = factorial(100)/(factorial(90)*factorial(10))
+# escribe tu código aquí
+print(c)
+
+Encontrar la probabilidad de n éxitos. 
+P=(p^k * q^n−k)
+ 
+donde:
+
+p es la probabilidad de éxito.
+q es la probabilidad de fracaso.
+k es el número de pruebas realizadas con éxito.
+n es el número total de pruebas.
+
+Distribución binomial
+
+p = 0.6 # la probabilidad de que un cliente realice una compra
+q = 0.4 # la probabilidad de que un cliente NO realice una compra
+n = 80 # el número total de visitantes
+k = 50 # el número de visitantes que esperamos que realicen una compra
+
+probability = factorial(n) / (factorial(k) * factorial(n-k)) * (p**k) * (q**(n-k) )
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Calcular probabilidades en datos normalmente distribuidos con Python
+la librería SciPy y su módulo intermedio stats.
+from scipy import stats as st
+
+stats.norm()
+norm.cdf #La función de distribución acumulativa
+norm.ppf #La función de punto porcentual
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Combinación de las distribuciones binomial y normal
+
+from scipy import stats as st
+import math as mt
+
+# escribe tu código aquí
+threshold=9000 
+binom_n= 23000
+binom_p=0.4 
+
+mu = binom_n * binom_p
+sigma = mt.sqrt(mu * (1 - binom_p))
+
+# calculamos la probabilidad de obtener 715 visitas o menos
+p_threshold = 1- st.norm(mu, sigma).cdf(threshold)
+print(p_threshold)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Muestras aleatorias y medias muestrales
+
+Puedes estimar la media de una población estadística utilizando la media de una muestra. Cuanto mayor sea la muestra, más precisa será la media de la población y esto funciona para poblaciones estadísticas con cualquier distribución.
+
+Las medias muestrales se distribuyen normalmente en torno a un valor igual a la media de la población estadística.
+
+hipótesis de dos colas
+Una hipótesis estadística dice algo sobre un parámetro de distribución. Las hipótesis típicas en este curso serán sobre las medias de las poblaciones estadísticas y se verán así:
+
+La media de una población es igual a un valor determinado.
+Las medias de dos poblaciones son iguales entre sí.
+La media de una población es mayor que (o menor que) un cierto valor.
+La media de una población es mayor que (o menor que) la media de otra población estadística.
+
+los datos insuficientes producen una gran variación. Esta distribución se llama Distribución de Student. 
+
+la librería scipy la normalizan automáticamente
+La función scipy.stats.ttest_1samp (array, popmean) se usa para probar hipótesis del tipo "la media de la población es igual a x".
+
+ttest significa prueba t, del inglés t-test
+array es una matriz que contiene la muestra.
+popmean es la media propuesta que estamos probando (hipotesis).
+
+EJERCICIO 1 hipótesis de dos colas
+
+from scipy import stats as st
+import pandas as pd
+
+scooters = pd.Series([15, 31, 10, 21, 21, 32, 30, 25, 21,
+28, 25, 32, 38, 18, 33, 24, 26, 40, 24, 37, 20, 36, 28, 38,
+24, 35, 33, 21, 29, 26, 13, 25, 34, 38, 23, 37, 31, 28, 32,
+24, 25, 13, 38, 34, 48, 19, 20, 22, 38, 28, 31, 18, 21, 24,
+31, 21, 28, 29, 33, 40, 26, 33, 33,  6, 27, 24, 17, 28,  7,
+33, 25, 25, 29-, 19, 30, 29, 22, 15, 28, 36, 25, 36, 25, 29,
+33, 19, 32, 32, 28, 26, 18, 48, 15, 27, 27, 27,  0, 28, 39,
+27, 25, 39, 28, 22, 33, 30, 35, 19, 20, 18, 31, 44, 20, 18,
+17, 28, 17, 44, 40, 33,])
+
+optimal_value = 30 # escribe tu código aquí
+
+alpha =0.05 # establece la significación estadística crítica
+
+results = st.ttest_1samp(scooters , optimal_value) # realiza la prueba t
+
+print('valor p: ', results.pvalue) # extrae el valor p de los resultados de la prueba)
+
+if (results.pvalue < alpha ): # compara el valor p con el umbral alpha
+    print('Rechazamos la hipótesis nula')
+else:
+    print("No podemos rechazar la hipótesis nula")
+
+Dado que en la prueba de una cola todos los 5% de significación se sitúan a la derecha de la media: Si necesitas una prueba unilateral, realiza una bilateral y divide el valor p entre 2.
+
+Para probar tu hipótesis de que las medias de dos poblaciones estadísticas son iguales según las muestras tomadas de ellas, aplica la función 
+scipy.stats.ttest_ind(array1, array2, equal_var).
+
+EJEMPLO CON VAIAZAS NO IGUALES
+from scipy import stats as st
+import numpy as np
+
+pages_per_session_autumn = [7.1, 7.3, 9.8, 7.3, 6.4, 10.5, 8.7, 
+                            17.5, 3.3, 15.5, 16.2, 0.4, 8.3, 
+                            8.1, 3.0, 6.1, 4.4, 18.8, 14.7, 16.4, 
+                            13.6, 4.4, 7.4, 12.4, 3.9, 13.6, 
+                            8.8, 8.1, 13.6, 12.2]
+pages_per_session_summer = [12.1, 24.3, 6.4, 19.9, 19.7, 12.5, 17.6, 
+                            5.0, 22.4, 13.5, 10.8, 23.4, 9.4, 3.7, 
+                            2.5, 19.8, 4.8, 29.0, 1.7, 28.6, 16.7, 
+                            14.2, 10.6, 18.2, 14.7, 23.8, 15.9, 16.2, 
+                            12.1, 14.5]
+
+alpha =0.05 # tu código: establece un nivel crítico de significación estadística
+
+results = st.ttest_ind(pages_per_session_autumn, pages_per_session_summer, equal_var = False) # tu código: prueba la hipótesis de que las medias de las dos poblaciones independientes son iguales
+
+print('valor p:', results.pvalue) # tu código: imprime el valor p obtenido)
+
+if (results.pvalue < alpha): # su código: compara los valores p obtenidos con el nivel de significación estadística):
+    print("Rechazamos la hipótesis nula")
+else:
+    print("No podemos rechazar la hipótesis nula")
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Para probar la hipótesis de que las medias de dos poblaciones son iguales para muestras dependientes (emparejadas) usamos esta función: scipy.stats.ttest_rel()
+results = st.ttest_rel(before, after)
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Podemos utilizar la agregación de datos y calcular el promedio de minutes para cada usuario de la siguiente manera: internal_data_minutes.groupby('user_id')['minutes'].mean(). 
+
+¿Cómo podemos calcular la media y la mediana de las columnas gb y sms para cada user_id único?
+
+merged_data.groupby(by="user_id").agg(['mean', 'median'])
+
+¡Exacto! Así se obtienen la media y la mediana de dos columnas del conjunto de datos.
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Diccionarios: recorrer diccionarios en bucle
+usar los métodos keys(), values() e items() 
+
+financial_info = {
+    'American Express': 93.23,
+    'Boeing': 178.44,
+    'Coca-Cola': 45.15,
+    'Walt Disney': 119.34,
+    'Nike': 97.99,
+    'JPMorgan':96.27,
+    'Walmart': 130.68 
+}
+
+for key in financial_info.keys():
+    print(key)
+
+for value in financial_info.values():
+    print(value) 
+
+Con ITEMS
+for key, value in financial_info.items():
+    total_value+=value
+
+print(total_value)
+
+En la lección anterior, aprendiste acerca de 3 nuevos métodos: values() que extrae valores de un diccionario, keys() que extrae claves y items() que extrae tanto las claves como los valoreS.
+EJEMPLO
+
+order = [
+    {
+        'item': 'Margherita pizza',
+        'category': 'pizza',
+        'quantity': 2,
+        'comment': 'Add extra cheese please!',
+        'price': 9 # precio por elemento
+    },
+    {
+        'item': 'Ham pizza',
+        'category': 'pizza',
+        'quantity': 1,
+        'comment': '',
+        'price': 12
+    },
+    {
+        'item': 'Pepsi 1 l',
+        'category': 'beverages',
+        'quantity': 3,
+        'comment': '',
+        'price': 2
+    },
+    {
+        'item': 'Apple juice 0.5 l',
+        'category': 'beverages',
+        'quantity': 1,
+        'comment': '',
+        'price': 1
+    },
+    {
+        'item': 'Croissant with cheese',
+        'category': 'baked foods',
+        'quantity': 2,
+        'comment': '',
+        'price': 1
+    }
+]
+total_price = 0 
+# empieza a escribir tu bucle for aquí
+for item in order: 
+    if item['category'] == 'pizza':
+        total_price += item['price'] * item['quantity']
+        
+print(total_price)#
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Extrae la columna `'genre'` del `df` y almacénala en la variable `genre`. A continuación, comprueba que `genre == 'pop'` obteniendo un Series de valores booleanos. Por último, filtra el DataFrame original mediante `df[pop_genre_check]`.
+import pandas as pd
+
+df = pd.read_csv('/datasets/music_log_chpt_11.csv')
+
+genre = df['genre'] # escribe tu código aquí
+pop_genre_check = genre == 'pop' # escribe tu código aquí
+pop_df = df[pop_genre_check] # escribe tu código aquí
+
+print(pop_df)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+¿qué es?
+.tolist()
+
+¡Excelente pregunta! El método .tolist() es muy útil cuando trabajas con análisis de datos.
+
+¿Qué hace .tolist()?
+.tolist() convierte estructuras de datos de pandas o numpy en listas normales de Python.
+
+Analogía simple:
+Imagina que tienes datos en una "caja especial" (como un DataFrame de pandas) y quieres ponerlos en una "caja normal" (lista de Python) para usarlos de manera más sencilla.
+
+¿Cuándo lo usas?
+Situaciones comunes:
+
+Cuando tienes una columna de pandas y necesitas una lista
+Para convertir arrays de numpy en listas
+Cuando quieres usar los datos con funciones que solo aceptan listas
+Ejemplos prácticos:
+import pandas as pd
+
+# Tienes un DataFrame
+df = pd.DataFrame({'nombres': ['Ana', 'Luis', 'María']})
+
+# La columna es un objeto pandas
+print(type(df['nombres']))  # <class 'pandas.core.series.Series'>
+
+# Convertir a lista normal
+lista_nombres = df['nombres'].tolist()
+print(type(lista_nombres))  # <class 'list'>
+print(lista_nombres)        # ['Ana', 'Luis', 'María']
+En tu proyecto:
+Dado que estás trabajando con datos de videojuegos, podrías usar .tolist() para:
+
+Convertir una columna de géneros en una lista
+Obtener una lista de años de lanzamiento
+Crear listas para gráficos o análisis
+Pregunta para reflexionar:
+¿En qué parte de tu análisis de datos de videojuegos crees que podrías necesitar convertir datos de pandas a listas normales de Python?
+
+¿Te gustaría ver un ejemplo específico con los datos que estás manejando?
+
+
+Sat, Mar 14 at 11:47 AM
+¿qué es?
+coerce
+
+¡Excelente pregunta! coerce es un parámetro muy útil en pandas que te ayuda a manejar errores cuando conviertes datos.
+
+¿Qué significa "coerce"?
+La palabra "coerce" significa "forzar" o "obligar". En pandas, significa "forzar la conversión de datos, pero de manera inteligente".
+
+¿Cómo funciona?
+Cuando usas errors='coerce', le dices a pandas:
+
+"Si no puedes convertir un valor, no te rompas... mejor ponle NaN (valor faltante)"
+
+Analogía simple:
+Imagina que tienes una caja de "números" pero algunos son texto:
+
+['123', '456', 'abc', '789']
+Sin coerce: El programa se rompe al encontrar 'abc'
+
+Con coerce: Convierte lo que puede y pone NaN donde no puede:
+
+[123, 456, NaN, 789]
+Ejemplo práctico:
+import pandas as pd
+
+# Datos mezclados
+datos = ['123', '456', 'texto', '789', 'otro_texto']
+
+# Sin coerce (se rompe)
+# pd.to_numeric(datos)  # ¡ERROR!
+
+# Con coerce (funciona)
+numeros = pd.to_numeric(datos, errors='coerce')
+print(numeros)  # [123, 456, NaN, 789, NaN]
+¿Cuándo lo usas?
+Situaciones comunes:
+
+Ahora revisamos los tipos de datos actuales. Guardamos una copia para comparar antes y después de la conversión.
+# 2) Inspección de tipos de datos actuales
+dtypes_antes = games.dtypes.copy()
+
+Explicar: pd.set_option('display.max_columns', None)
+pd.set_option('display.max_rows', 100)
+
+¡Excelente! Te explico qué hacen estos dos comandos juntos para controlar cómo pandas muestra tus datos.
+
+¿Qué hacen estos comandos?
+Estos comandos configuran cómo pandas muestra tu DataFrame cuando lo imprimes:
+
+Primer comando: pd.set_option('display.max_columns', None)
+- Muestra TODAS las columnas (sin límite)
+
+Segundo comando: pd.set_option('display.max_rows', 100)
+- Muestra máximo 100 filas (en lugar del límite por defecto)
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Cuándo usar print() en Jupyter?
+Usa print() cuando:
+
+Quieres mostrar varios resultados en una celda
+Quieres agregar texto explicativo
+Quieres controlar exactamente el formato
+No necesitas print() cuando:
+
+Solo quieres ver el resultado de una operación
+Es la última línea de la celda
+Trabajas con DataFrames, gráficos, etc.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+JUPYTER
+## Texto e imágenes en un cuaderno
+---
+En Jupyter Notebook puedes mezclar:
+* código;
+* texto;
+* imágenes.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Tu propio universo de "piezas": entendiendo los entornos virtuales
+
+En resumen:
+
+Git = Control de versiones en tu computadora, sin necesidad de Internet.
+GitHub = Un servicio en línea para almacenar, compartir y colaborar en proyectos.
+Git + GitHub = Tu código gestionado localmente con Git y respaldado en la nube con GitHub.
+
+un “fork” o rama de trabajo
+Necesitas descargarlo a tu computadora usas el comando git clone usas el comando 'git clone'.
+El comando 'git pull' tira o trae las últimas actualizaciones del repositorio remoto a tu máquina local.
+Saber qué archivos Git ha detectado que se modificaron o se crearon. Para eso, usamos el comando 'git status'.
+Necesitas indicarle a Git qué cambios quieres incluir en la próxima actualización. Esto se hace con 'git add'.
+ Un "commit" es como crear un "punto de control" en el historial del proyecto.
+Necesitas enviarlos a tu repositorio en GitHub para que estén disponibles para tu equipo o para ti mismo desde cualquier lugar. Para esto, usas el comando 'git push'.
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+la librería PIL. PIL significa Librería de Imágenes de Python ("Python Image Library")
+from PIL import Image
+
+la librería incorporada de Python argparse
+
+# resizer.py
+
+from PIL import Image 			#PIL.Image → sirve para trabajar con imágenes
+import argparse 				#argparse → permite recibir datos desde la terminal
+
+
+parser = argparse.ArgumentParser() 	#Esto crea el sistema que lee argumentos desde la terminal.
+
+#Aquí defines 4 argumentos obligatorios:
+parser.add_argument('input_file', help='ruta del archivo de entrada')
+parser.add_argument('output_file', help='ruta del archivo de salida')
+parser.add_argument('width', help='ancho deseado', type=int)
+parser.add_argument('height', help='altura deseada', type=int) 	#type=int Evita que tengas que convertir manualmente con int()
+args = parser.parse_args() 	#Esto convierte lo que escribes en terminal en un objeto:
+
+im = Image.open(args.input_file) 	#Carga la imagen desde la ruta que diste.
+new_size = (args.width, args.height) #Crear el nuevo tamaño
+resized = im.resize(new_size) #Esto crea una nueva imagen redimensionada.
+resized.save(args.output_file) #Guarda la nueva imagen en la ruta indicada
+im.close() #Libera memoria
+
+mypy es una herramienta para comprobar tipos en Python
+
+Es muy recomendable importar todos los módulos necesarios al principio del script. 
+Primero vienen los paquetes incorporados de la librería estándar, 
+luego los paquetes de terceros y, 
+finalmente, los módulos locales.
+
+# myscript.py
+
+# paquetes incorporados
+import math
+import os
+
+# paquetes de terceros
+import pandas
+import numpy
+
+# mi propio módulo
+import mymodule
+
+# el resto del programa
+
+¿Qué es re?
+"import re"
+re es el módulo de expresiones regulares (Regular Expressions) de Python. Te permite buscar, validar y manipular texto usando patrones muy específicos.
+
+arthur = knight.copy() # hacer una copia del diccionario 'knight' original
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+CLASE
+¿Qué es una clase en Python?
+
+Una clase es una forma de crear tus propios “tipos de datos”.
+👉 Es como un molde (plantilla) para crear objetos.
+
+class Persona:   			#Defines una clase llamada Persona.
+    def __init__(self, nombre, edad): 	#Es un método especial (constructor):
+        self.nombre = nombre 		#Representa al objeto actual. self~~=~~
+        self.edad = edad
+
+	Resumen simple
+Concepto	Significado
+Clase		molde
+Objeto		instancia creada de la clase
+Atributos	datos (nombre, edad)
+Métodos		acciones (saludar)
+
+MÉTODOS ESTÁTICOS
+Los métodos estáticos no están vinculados a una instancia específica de una clase ni requieren el parámetro self.
+
+Para crear un método estático, tenemos que utilizar el decorador @staticmethod.
+
+MÉTODOS ESTÁTICOS	@staticmethod
+Métodos de clase		@classmethod
+
+=================================
+EJEMPLO:
+
+import datetime as dt
+
+class Account:
+    def __init__(self, bank, acc_id, holder_id, balance:float=0.0):
+        self.bank = bank
+        self.acc_id = acc_id
+        self.holder_id = holder_id
+        self.balance = balance
+        self.start_date = dt.datetime.now()
+
+    def deposit(self, amount:float):
+        self.balance += amount
+        
+    def withdraw(self, amount:float):
+        self.balance -= amount
+        
+    @staticmethod
+    def bankphone(bank):
+        '''
+        imprime el número del banco
+        '''
+        print('1-000-1234567')
+
+    @classmethod # escribe tu código aquí
+    def quick(cls, ids): # escribe tu código aquí
+        '''
+        crea una cuenta a partir de una cadena
+        usando solo las identificaciones de cuenta y titular
+        separadas por una barra
+        '''
+        acc_id, holder_id = ids.split('/')# escribe tu código aquí
+        return cls('default_bank', acc_id, holder_id, 0.0) # escribe tu código aquí
+
+first = Account('old_trusty', '001', '10043', 500)  # crea la primera cuenta
+first.deposit(250) # llama al método deposit
+first.withdraw(400) # llama al método withdraw
+print(first.balance) # imprime el saldo
+
+second = Account.quick('002/10123') # crea la segunda cuenta
+print(second.start_date.year) # imprime el año
+
+==============================================
+
+f = open('my_file.txt')
+
+También podemos hacerlo de forma explícita pasando mode='r' para que nuestro código refleje claramente que estamos abriendo un archivo en modo lectura:
+
+f = open('my_file.txt', mode='r')
+
+Mientras que el método readlines() crea una lista de cadenas.
+Tenemos dos opciones que podemos pasar como argumento mode= a open() para escribir:
+
+'w': w de write (en inglés, escribir), abre un nuevo archivo vacío en el que se puede escribir.
+'a': a de append (en inglés, anexar), abre un archivo nuevo o ya existente y le añade texto.
+
+Si tenemos una lista de cadenas y queremos escribir por orden cada cadena en el archivo, podemos utilizar el método writelines()
+
+==============================================
+JSON
+
+Podemos utilizar la librería incorporada json para trabajar fácilmente con archivos .json
+
+import json
+import requests    # librería para obtener datos de internet
+
+import json
+
+# este es un diccionario que queremos escribir en un archivo JSON
+data = dict(user_id=12, status='active', user_name='Rachel')
+
+# creamos un archivo json en modo de escritura y volcamos nuestros datos allí
+with open ('output.json', 'w') as f:
+    json.dump(data, f)
+
+EJEMPLO:
+lines = ['uno', 'dos', 'tres']
+
+with open('lines.txt','w',) as f:# escribe tu código
+    f.writelines('\n'.join(lines))
+f = open('lines.txt', mode='r')
+print(f)
+print(f.read())
+
+Ó
+
+lines = ['uno', 'dos', 'tres']
+
+with open('lines.txt', 'r') as f:
+    for line in f:    
+        print(line.rstrip('\n'))
+
+print(line.rstrip('\n')) #Si quieres solo quitar \n y no otros espacios, también puede ser así:
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+import json
+import requests
+
+# obtener datos de internet
+response = requests.get('https://dummyjson.com/products/category/smartphones')
+text = response.text
+
+json_data = json.loads(text)# escribe tu código aquí
+products = json_data['products'] # escribe tu código aquí. Utiliza la clave 'products'
+
+items = [] # este es un diccionario que queremos escribir en un archivo JSON
+brand = 'Samsung'
+
+for entry in products:
+    if entry['brand'] == brand: # escribe tu código
+        items.append(entry) # este es un diccionario que queremos escribir en un archivo JSON
+
+# creamos un archivo json en modo de escritura y volcamos nuestros datos allí
+with open('samsung_items.json','w') as f: # escribe tu código
+    json.dump(items, f)
+
+El método json.dumps(), por el contrario, convierte los datos de Python al formato JSON.
+json.loads() la ha transformado para que fuera posible abordar los valores name y date
+
+<<<EJEMPLO 1>>>
+===PROBLEMA===
+
+===CODE===
+import requests
+import json
+
+# Coordenadas de París
+lat = 48.8566
+lon = 2.3522
+
+# URL base de la API de Met.no
+BASE_URL = 'https://api.met.no/weatherapi/locationforecast/2.0/compact'
+
+# Parámetros de la consulta
+params = {
+    'lat': lat,
+    'lon': lon
+}
+
+headers = {
+'User-Agent': 'MiAplicacionDePronostico/1.0 (mi_email@ejemplo.com)'
+}
+
+# Solicitud a la API con el encabezado User-Agent
+response = requests.get(BASE_URL, params=params, headers=headers)
+
+response_parsed = json.loads(response.text)
+
+# Extraer y mostrar el pronóstico más cercano (primera hora disponible)
+#COMPLETA EL CODIGO
+first_forecast = response_parsed['properties']['timeseries'][0] # ingresa la clave aquí
+
+print(first_forecast) #Imprime el pronóstico del clima)
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+REST
+Uno de los estilos más comunes de APIs se llama REST
+
+Para pedir cosas o enviar datos, usamos métodos como GET (para obtener algo) y POST (para enviar o modificar algo).
+
+import requests
+
+api_key = 'zC5JOYIAeAgn92Z9CJKUQE1ns3dvHeyf'  # este es un ejemplo de la clave API, no es real
+params = {'apikey': api_key, 'q': 'New York'}
+
+aw_location_url = "https://dataservice.accuweather.com/locations/v1/cities/search"
+aw_location_res = requests.get(aw_location_url, params=params)
+
+import pprint
+pprint.pprint(response.json())
+# Output would look like:
+# {
+#     'objectID': 437133,
+#     'isHighlight': False,
+#     'accessionNumber': '29.100.6',
+#     'accessionYear': '1929',
+#     'isPublicDomain': True,
+#     'primaryImage': 'https://...',
+#     'artistDisplayName': 'Vincent van Gogh',
+#     ...
+# }
+
+¿Qué es este código?
+Es un formato de string que te permite alinear y espaciar texto de manera muy precisa, como crear tablas ordenadas.
+
+python '{:>8}   {:10}   {:16}    {:16}'.format(valor1, valor2, valor3, valor4)
+:>8}    = Columna 1: 8 caracteres, alineado a la derecha
+{:10}    = Columna 2: 10 caracteres, alineado a la izquierda  
+{:16}    = Columna 3: 16 caracteres, alineado a la izquierda
+{:16}    = Columna 4: 16 caracteres, alineado a la izquierda
+
+EJEMPLO:
+Sí. El error es que params='artistDisplayName' no va ahí. requests.get() solo necesita la URL, y luego debes convertir la respuesta a JSON con .json().
+
+Código correcto:
+
+import requests
+
+base_url = 'https://collectionapi.metmuseum.org/'
+url = base_url + 'public/collection/v1/objects/437133'
+
+response = requests.get(url).json()
+print(response['artistDisplayName'])
+
+Qué hace:
+
+requests.get(url) llama al endpoint
+.json() convierte la respuesta a diccionario de Python
+response['artistDisplayName'] extrae el nombre del artista
+
+Tu línea:
+
+response = requests.get(url, params='artistDisplayName')
+
+estaba mal porque params se usa para enviar parámetros en la URL, no para pedir una clave del JSON.
+
+base_url = 'https://collectionapi.metmuseum.org/'
+url = base_url + 'public/collection/v1/departments' # escribe tu código aquí
+import requests
+response = requests.get(url)
+
+for dpt in response.json()['departments']:
+    if 'Art' in dpt['displayName']: # escribe tu código aquí
+        print(dpt)
+
+Consejos para mensajes de commit:
+### Buenos mensajes:
+bash
+git commit -m "Agregar slider para número de intentos"
+git commit -m "Implementar botón de ejecución"
+git commit -m "Corregir error en función de lanzar moneda"
+
+### Malos mensajes:
+bash
+git commit -m "cambios"
+git commit -m "fix"
+git commit -m "actualización"
+
+Automatización adicional (Opcional):
+Si quieres hacer esto aún más automático, puedes crear un script:
+
+### Windows (archivo update.bat):
+batch
+git add .
+git commit -m "Actualización automática"
+git push
+
+================================================================================
+Pylint (materiales en inglés) es un linter para Python, bien establecido y de buena reputación. 
+
+pylint --disable=C0114 prime.py
+
++++++++++++++++++++++++++++++++ ANACONDA +++++++++++++++
+AMBIENTES SERPARADOS O AISLADOS
+conda create -n python_3.11env python=3.11
+
+pruebas unitarias
+Las pruebas unitarias se utilizan para probar partes individuales de nuestro código. La librería <<< pytest >>> es ideal para ejecutar pruebas unitarias en Python, ya que ofrece funcionalidades como:
+
+
+pytest -rA age_group.py
+
+NOTA: El Zen de Python, de Tim Peters
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+La estructura de las páginas HTML y cómo funcionan las solicitudes GET
+
+¿Qué tipo de contenido se puede minar? Prácticamente cualquier cosa:
+
+Contenido de un sitio web. Texto, imágenes, archivos y tablas.
+Estructuras de sitios web. Cualquier elemento de la estructura de un sitio (por ejemplo, enlaces y relaciones entre páginas).
+Información del usuario. Información sobre la interacción de los usuarios con un sitio web, como datos sobre visitantes de un servicio analítico.
+A veces, la minería web también se denomina análisis sintáctico. Los analistas usan esta expresión con frecuencia, diciendo que "analizan" los sitios web
+
+Formato de solicitud
+GET y POST
+El primero solicita datos del servidor, mientras que el segundo los envía.
+
+La etiqueta de apertura 
+
+<table> marca el comienzo de una tabla, y la etiqueta de cierre 
+</table> marca su final. 
+<tr> (fila de tabla)
+<td> (datos o celdas de tabla)
+<th> (encabezado de tabla).
+ <!-- --> dejan comentarios dentro de las etiquetas especiales
+<p> El comienzo del párrafo se marca con la etiqueta  
+</p> y el final, con la etiqueta 
+
+El nombre del atributo le dice al navegador a qué función se refiere el atributo
+
+para enviar solicitudes HTTP, necesitamos la 
+
+librería Requests
+req = requests.get(URL)
+
+import requests
+req=requests.get("https://practicum-content.s3.us-west-1.amazonaws.com/new-markets/Data_sprint_6/web-sites/most_famous_shipwrecks_es_1.html?etag=87662559becdeb134637e5670502d6d6")
+print(req.text)
+print(req.status_code)
+
+Patrones básicos de expresiones regulares
+La siguiente tabla enumera los patrones de expresiones regulares más simples. Puedes crear expresiones regulares más complejas combinándolos.
+
+Expresión regular		Descripción		Ejemplo	Explicación
+[]		Caracter único contenido entre paréntesis	[a-]	a o -
+[^…]	Negación	[^a]	cualquier caracter excepto "a"
+-	Rango	[0-9]	rango: cualquier dígito del 0 al 9
+.	Cualquier caracter único excepto una nueva línea	a.	as, a1, a_
+\d (see [0-9])	Cualquier dígito	a\d	a[0-9]	a1, a2, a3
+\w	Cualquier letra, dígito o _	a\w	a_, a1, ab
+[A-z]	Cualquier letra	a[A-z]	ab
+?	0 o 1 instancia	a?	a o nada
++	1 o más instancias	a+	a o aa, o aaa
+*	0 o más instancias	a*	nada o a, o aa
+^	Comienzo de cadena	^a	a1234, abcd
+$	Fin de cadena	a$	1a, ba
+[A-Za-z] → cualquier letra
+
+=======================================================================
+Métodos re:
+
+import re
+search(patrón, cadena) busca un patrón en una cadena.
+
+\w+  es un patrón de expresión regular que significa:
+(\w) = coincide con cualquier carácter de "palabra" (letras, números y guión bajo)
+(+) = una o más veces
+
+1.search(patrón, cadena)
+2.split(patrón, cadena)
+3.sub(patrón, repl, cadena)
+4.findall(patrón, cadena) 
+
+import requests
+import re
+
+URL =  "https://tripleten-com.github.io/simple-shop_es/"  	# el enlace al sitio web
+
+req_text = (requests.get(URL)).text			 	# el contenido de texto de la solicitud
+
+print(re.search('<title>.+</title>', req_text).group())
+
+# re.search('escribe tu expresión regular aquí', req_text).group())
+
+=======================================================================
+import requests
+import re
+
+URL = 'https://tripleten-com.github.io/simple-shop_es/'
+
+req_text = requests.get(URL).text		# re.findall('escribe tu expresión regular aquí', req_text)
+
+print(re.findall("[A-z\s]*Mantequilla[A-z\s]*", req_text))
+
+
+import requests
+import re
+
+URL = 'https://tripleten-com.github.io/simple-shop_es/'
+
+req_text = requests.get(URL).text
+
+found_products = re.findall("Horizon[A-z0-9\s\-%]*", req_text)
+
+print(len(found_products))
+print(found_products)
+
+LIBRERÍA
+BeautifulSoup
+
+from   bs4   import   BeautifulSoup
+soup = BeautifulSoup(req.text, 'lxml')
+
+ANALIZADOR:
+lxml 
+html.parser, 
+xml y 
+html5lib.
+
+METODOS:
+find()
+find_all()
+
+parámetro 
+attrs (atributos) 	 # filtro adicional para buscar elementos de una página
+
+======================================================================
+import requests 				# Importa la librería para enviar solicitudes al servidor
+from bs4 import BeautifulSoup 		# Importa la librería para analizar la página web
+
+URL = 'https://tripleten-com.github.io/simple-shop_es/'
+req = requests.get(URL)  # solicitud GET
+soup = BeautifulSoup(req.text, 'lxml')
+
+name_products = [ ]  			# Lista donde se almacenan los nombres de los productos
+for row in soup.find_all(
+    'p', attrs={'class': 't754__title t-name t-name_md js-product-name'}):
+
+    name_products.append(row.text)
+print(name_products)
+
+price = [ ]  				# Lista donde se almacenan los precios de los productos
+price_unit=soup.find_all("p",attrs={'class':"t754__price-value js-product-price"})
+for price_list in price_unit:
+    price.append(price_list.text)
+					# crea un bucle que se ejecute a través de todos los elementos <p> donde el valor del atributo de clase es 't754__price-value js-product-price'
+
+print(price)
+
+products_data=pd.DataFrame()
+products_data['name'] = name_products
+products_data['price'] = price
+# DataFrame con los datos de nombres de productos y precios
+products_data.head()
+
+======================================================================
+SQL
+
+La sintaxis SQL es diferente a la de Python. A continuación se describen sus características básicas:
+
+1) El comienzo de un comentario de una sola línea está marcado con dos guiones: --
+--un comentario de una línea en SQL
+2) Un comentario de varias líneas se coloca entre  /* y  */:
+/* un comentario de varias líneas
+tiene
+varias 
+línea */
+3) Idealmente, cada declaración (o consulta) termina con un punto y coma ;
+4) Los comandos están escritos en mayúsculas (común, pero no obligatorio):
+SELECT, WHERE, FROM 
+5) Saltos de línea después de cada palabra clave (común, pero no obligatorio):
+SELECT
+    column_1,
+    column_2,
+    column_3,
+    column_4
+FROM
+    table_name
+WHERE
+    column_1 = value_1
+    AND column_2 = value_2
+    AND column_4 = value_3;
+
+6) El inicio de la condición utilizada para seleccionar datos se marca con el comando WHERE.
+Los operadores de comparación que ya conoces (pero ten en cuenta que escribimos =, no ==):
+
+Name	Meaning
+=	igual a
+<>, !=	diferente a
+>	mayor que
+<	menor que
+>=	mayor o igual que
+<=	menor o igual que
+
+SQL utiliza los operadores lógicos AND (Y), OR (O) y NOT (NO). 
+operator	description
+AND		selecciona las filas para las que se cumplen ambas condiciones
+OR		selecciona las filas para las que se cumplen una o ambas condiciones
+NOT		selecciona las filas para las que la condición es falsa
+
+======================================================================
+Estudia qué artículos tienen en oferta las tiendas y cuáles son sus cifras de ventas para el 1 de junio. Puedes obtener información sobre las actualizaciones diarias del catálogo de productos en la tabla products_data_all.
+
+Escribe una consulta para seleccionar los siguientes campos de la tabla:
+
+Nombre del producto (name)
+Precio (price)
+Nombre de la tienda (name_store)
+Fecha (date_upd)
+Crea un slice de datos basado en la categoría (category) y la fecha (date_upd). Te interesa la categoría milk y la fecha del Día Mundial de la Leche — '2019-06-01'. Ten en cuenta que vamos a especificar las condiciones en el bloque WHERE, no en el bloque SELECT.
+
+===CODE===
+SELECT
+    name, price, name_store,
+    date_upd
+FROM
+    products_data_all
+WHERE
+    category = 'milk'
+    AND date_upd = '2019-06-01'
+
+===CODE 2===
+SELECT
+    name,
+    price,
+    name_store,
+    date_upd
+FROM
+    products_data_all
+WHERE
+    category = 'milk'
+    AND 
+    date_upd in ('2019-06-08', '2019-06-15', '2019-06-22', '2019-06-29');
+
+======================================================================
+Se conocen como funciones de agregación.
+
+SELECT
+    AGGREGATE_FUNCTION (field) AS here_you_are
+    --here_you_are - nombre de la columna donde se almacenará el resultado de la función
+FROM
+    TABLE;
+El comando AS
+COUNT devuelve el número de filas de una tabla
+COUNT(*) devuelve el número total de filas de la tabla
+COUNT(columna)  cantidad de valores no nulos
+COUNT(DISTINCT columna)  cantidad de valores ÚNICOS NO NULOS SUM(column) devuelve la suma de los valores de una columna
+AVG (column) devuelve el valor promedio de los valores de column
+Funciones MIN y MAX
+Instrucción CAST
+CAST (column_name AS data_type).
+integer: un tipo de número entero similar a int en Python.
+real: un número de coma flotante, como float en Python.
+timestamp: fecha y hora.
+date: una fecha
+text: un string de cualquier longitud.
+bool: un tipo de datos lógico. Puede tener tres valores en PostgreSQL: TRUE, FALSE y NULL 
+LIMIT 5; para mostrar las primeras 5 filas
+HAVING La selección resultante incluirá solo aquellas filas para las que la función de agregación produce resultados que cumplen la condición indicada en el bloque
+WHERE para filtrar filas antes de agrupar.
+HAVING para filtrar grupos después de contar. y normalmente después de aplicar funciones de agregación como COUNT(), SUM(), AVG(), MAX() o MIN().
+IN operador. Una subconsulta es una consulta dentro de una consulta.
+
+ORDER BY Para ordenar los datos por un campo, utiliza el comando
+ASC (por defecto) ordena los datos en orden ascendente.
+DESC ordena los datos en orden descendente
+
+DATE_TRUNC (truncar fecha), DATE_TRUNC trunca la fecha cuando solo necesitas un cierto nivel de precisión.
+EXTRACT, como es lógico, extrae la información que necesitas del timestamp (la marca de tiempo). 
+
+===Diferencia con EXTRACT(DAY FROM date)===
+EXTRACT(DAY FROM date) devuelve solo el número del día, por ejemplo 1, 2, 3.
+DATE_TRUNC('day', date) devuelve la fecha completa truncada al día, por ejemplo 2019-06-01 00:00:00.
+
+===EXAMPLE===
+SELECT
+    MAX(CAST(date AS date)) AS max_date,
+    MIN(CAST(date AS date)) AS min_date
+FROM
+    transactions;
+
+===subconsulta===
+2. Qué cambia con una subconsulta
+Una subconsulta es una consulta dentro de otra consulta.
+
+Sirve cuando:
+primero necesitas obtener un conjunto de valores,
+y luego usar ese conjunto en otra consulta.
+======================================================================
+GROUP BY
+El comando GROUP BY se utiliza cuando es necesario dividir los datos en grupos según los valores de los campos.
+
+===EXAMPLE===
+SELECT
+    author,
+    genre,
+    COUNT(name) AS cnt
+FROM
+    books
+GROUP BY
+    author,
+    genre;
+
+===EXAMPLE 2===
+Escribe una consulta para calcular el precio (price) promedio del producto, el precio mínimo y el máximo del producto para cada tienda (name_store) de la tabla products_data_all. Nombra las variables average_price, max_price y min_price respectivamente. Imprime el nombre de la tienda y los precios promedio, mínimo y máximo.
+
+SELECT
+    name_store,
+    AVG(price) AS average_price,
+    MAX(price) AS max_price,
+    MIN(price) AS min_price
+FROM
+    products_data_all
+GROUP BY
+    name_store;
+
+===EXAMPLE===
+SELECT
+    date_upd::date AS update_date,
+    category,
+    COUNT(name) AS name_cnt
+FROM
+    products_data_all
+WHERE
+    date_upd = '2019-06-05'
+GROUP BY
+    category,
+    update_date
+ORDER BY
+    name_cnt;
+
+Este orden es obligatorio. De lo contrario, el código no funcionará.
+1) GROUP BY
+2) HAVING
+3) ORDER BY
+
+Regla práctica
+
+Si filtras una columna normal, casi siempre va en WHERE.
+Si filtras un resultado agregado, va en HAVING.
+
+===EJERCICIO 4===
+Escribe una consulta para encontrar la cantidad de productos únicos para cada tienda (name_store) y llama a la variable name_uniq_cnt. Encuentra las tres tiendas con la menor cantidad de productos (ordénalas en orden ascendente) entre las tiendas que tienen más de 30 productos únicos. Imprime el nombre de cada tienda y la cantidad de productos únicos que ofrece.
+
+CODE:
+SELECT
+    name_store,
+    COUNT(DISTINCT name) AS name_uniq_cnt
+FROM
+    products_data_all
+GROUP BY
+    name_store
+HAVING
+    COUNT(DISTINCT name) > 30
+ORDER BY
+    name_uniq_cnt
+LIMIT 3;
+
+===========================================================================
+EXTRACT:
+SELECT
+    id_user,
+    EXTRACT(MONTH FROM log_on) AS month_activity,
+    EXTRACT(DAY FROM log_on) AS day_activity
+FROM
+    user_activity;
+
+===EJERCICIO===
+Recupera las horas del campo date en la tabla transactions. Llama el campo resultante hours.
+
+SELECT 
+	EXTRACT(HOUR FROM date) AS hours --escribe tu código aquí
+FROM
+    transactions;
+
+===EJERCICIO 2===
+Recupera los días del campo date en la tabla transactions. Llama al campo resultante days. Después agrupa los datos por days y encuentra la cantidad de productos (id_product) comprados cada día. Llama a la variable resultante cnt. Ordena los resultados en orden ascendente por days. Las columnas deben aparecer en este orden: days, cnt.
+
+SELECT
+    EXTRACT(DAY FROM date) AS days,
+    COUNT(id_product) AS cnt
+FROM
+    transactions
+GROUP BY
+    days
+ORDER BY
+    days;
+
+SELECT
+    DATE_TRUNC('day', date) AS date_day,
+    COUNT(id_product) AS cnt
+FROM
+    transactions
+GROUP BY
+    date_day
+ORDER BY
+    date_day;
+
+==============================================================================
+
+===Funciones de ventana===
+(como SUM, AVG, COUNT)
+operador IN
+
+OVER()
+PARTITION BY dentro de los paréntesis de OVER()
+
+===EJEMPLO Funciones de Ventana===
+Continúa tu trabajo como analista en la cadena de supermercados. Tu siguiente tarea es calcular la proporción (porcentaje) de las ventas de cada categoría (category) con respecto a las ventas totales de su tienda (name_store) en un día específico. Esto te ayudará a entender qué categorías son las más rentables en cada lugar.
+
+Escribe una consulta SQL que:
+
+Filtre los datos en la tabla products_data_all para incluir solo las ventas entre el 1 de junio y el 6 de junio de 2019 (2019-06-01 y 2019-06-06).
+Agrupe las filas por name_store, date_upd y category .
+En una nueva columna, calcula el porcentaje de ventas respecto al total diario de cada tienda dividiendo:
+Numerador: La suma de ventas de cada categoría con SUM(price), multiplicada por 100.0.
+Denominador: El total de ventas por tienda y por día, calculado con una función de ventana.
+Ordena el resultado por la fecha de compra date_upd y el nombre de la tienda name_store.
+
+SELECT
+    name_store,
+    date_upd::date AS sale_date,
+    category,
+    SUM(price) * 100.0 / SUM(SUM(price)) OVER (
+        PARTITION BY
+            name_store,
+            date_upd::date
+    ) AS percent
+FROM
+    products_data_all
+WHERE
+    date_upd::date BETWEEN '2019-06-01' AND '2019-06-06'
+GROUP BY
+    name_store,
+    sale_date,
+    category
+ORDER BY
+    sale_date,
+    name_store;
+
+ORDER BY y ROWS
+Los marcos pueden indicarse de varias maneras:
+
+UNBOUNDED PRECEDING: todas las filas que están por encima de la actual
+N PRECEDING: las n filas por encima de la actual
+CURRENT ROW: la fila actual
+N FOLLOWING: las n filas debajo de la actual
+UNBOUNDED FOLLOWING: todas las filas debajo de la actual
+
+RANK 		Funciones de clasificación: RANK
+NTILE 		Función de categorización: NTILE
+LAG y LEAD	Funciones de desplazamiento: LAG y LEAD
+
+diagramas ER (entidad-relación) muestran: Tablas, nombres de campos y las relaciones entre ellos
+PK (clave primaria - del inglés "primary key") 
+FK (clave foránea - del inglés "foreign key"
+
+https://drawsql.app/ Your database, diagrammed
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+IS NULL Busca datos ausentes
+CASE reemplazarlas con un cierto valor
+CASE WHEN condition_1 THEN
+    result_1
+WHEN condition_2 THEN
+    result_2
+WHEN condition_3 THEN
+    result_3
+ELSE
+    result_4
+END;
+
+La condición va después del operador 
+*WHEN. Si una fila de la tabla cumple esta condición, el código devuelve el resultado indicado en 
+*THEN. Si no, la misma fila se prueba con la siguiente condición. Si la fila no cumple con ninguna de las condiciones establecidas en WHEN, el código devuelve el valor indicado después de 
+*ELSE. Luego, la declaración CASE se cierra con el operador 
+*END.
+
+Encuentra pesos promedios de los productos, agrupados por unidades de medida (units). Guárdalos en el nuevo campo con el nombre avg_weight. Las columnas deben ir en este orden: avg_weight, units.
+
+SELECT
+    COUNT(*) AS null_weight_cnt
+FROM
+    products
+WHERE
+    weight IS NULL;
+
++++++++++++++
+SELECT
+    AVG(CAST(weight AS real)) AS avg_weight,
+    units
+FROM
+    products
+GROUP BY
+    units;
+
+COMO RELLENAR DATOS
+
+SELECT
+    name,
+    CASE
+        WHEN weight IS NULL AND units = 'oz' THEN '23.0705263269575'
+        WHEN weight IS NULL AND units = 'ct' THEN '10.0'
+        WHEN weight IS NULL AND units = 'pk' THEN '12.0909090909091'
+        WHEN weight IS NULL AND units = 'gal' THEN '0.650793650793651'
+        WHEN weight IS NULL AND units = '%' THEN '1.0'
+        WHEN weight IS NULL AND units = 'pt' THEN '1.0'
+        WHEN weight IS NULL AND units = 'qt' THEN '1.0'
+        ELSE weight
+    END AS weight_full
+FROM
+    products;
+
+LIKE 	Operador LIKE se usa para buscar patrones dentro de cadenas de texto.
+ESCAPE 	Operador
+column_name LIKE '%!%%' ESCAPE '!'
+
+un ejemplo
+SELECT
+    *
+FROM
+    products
+WHERE
+    name LIKE '%Moo%';
+
+INNER y OUTER JOIN.
+INNER JOIN Devuelve solo las filas que sí tienen coincidencia en ambas tablas.
+LEFT JOIN Devuelve todas las filas de la tabla de la izquierda, y las coincidencias de la tabla de la derecha. Si no hay coincidencia, las columnas de la derecha quedan en NULL.
+RIGHT OUTER JOIN Conserva todas las filas de la tabla de la derecha, aunque no tengan coincidencia en la izquierda.
+FULL OUTER JOIN Conserva todas las filas de la izquierda y todas las filas de la derecha. Cuando no hay coincidencia, llena con NULL del lado faltante.
+INNER JOIN Solo filas con coincidencia en ambas tablas.
+
+INNER JOIN
+    products
+ON
+    products.id_product = transactions.id_product
+
+Los operadores UNION y UNION ALL se utilizan para unir los datos de tablas.
+UNION ALL incluye duplicados en la selección resultante
+UNION ya se encargará de eliminar duplicados.
+UNION une y elimina duplicados
+UNION ALL une y conserva duplicados
+
+El arte del análisis consiste en tu capacidad para comprender el contexto de las tareas y abordarlas adecuadamente.
+
+La sabiduría convencional suele sugerir que la elocuencia
+
+
+
+++++++++ GITHUB CLONAR Y COPIAR ACTUALIZAR REPOSITORIO +++++++++++
+
+**Carpeta de trabajo actualizada/origen:**
+
+```powershell
+C:\CIENCIA DATOS\SPRINT 8\Sprint8_Project\Frecuencia_Uso_TaxisApp_USA
+```
+
+**Repositorio clonado/destino:**
+
+```powershell
+C:\CIENCIA DATOS\SPRINT 8\Frecuencia_Uso_TaxisApp_USA
+```
+
+Ahora haz esto paso a paso en PowerShell.
+
+## 1. Guarda las rutas en variables
+
+```powershell
+$origen = "C:\CIENCIA DATOS\SPRINT 8\Sprint8_Project\Frecuencia_Uso_TaxisApp_USA"
+$repo = "C:\CIENCIA DATOS\SPRINT 8\Frecuencia_Uso_TaxisApp_USA"
+```
+
+## 2. Verifica que el destino sí sea Git
+
+```powershell
+Test-Path "$repo\.git"
+```
+
+Debe responder:
+
+```powershell
+True
+```
+
+## 3. Copia el contenido de tu carpeta actualizada al repositorio clonado
+
+```powershell
+Copy-Item "$origen\*" "$repo" -Recurse -Force
+```
+
+Esto copia el contenido de:
+
+```powershell
+Sprint8_Project\Frecuencia_Uso_TaxisApp_USA
+```
+
+dentro del repo clonado:
+
+```powershell
+SPRINT 8\Frecuencia_Uso_TaxisApp_USA
+```
+
+## 4. Entra al repositorio clonado
+
+```powershell
+cd $repo
+```
+
+## 5. Revisa cambios
+
+```powershell
+git status
+```
+
+## 6. Agrega cambios
+
+```powershell
+git add .
+```
+
+## 7. Crea commit
+
+```powershell
+git commit -m "Completa EDA y prueba de hipotesis Sprint 8"
+```
+
+## 8. Detecta la rama
+
+```powershell
+$rama = git branch --show-current
+```
+
+Puedes revisar qué guardó:
+
+```powershell
+echo $rama
+```
+
+## 9. Sube a GitHub
+
+```powershell
+git push origin $rama
+```
+
+Con eso debe quedar actualizado tu GitHub.
+
+git push origin main
+git pull origin main --rebase
+git push origin main
+
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+<<<Machine Learning>>>
+
+Muchas librerías de machine learning requieren que las características se almacenen en variables separadas. Declara dos variables:
+
+features para características
+target para objetivo
+
+Los científicos de datos hacen suposiciones sobre esta relación y luego hacen predicciones basadas en dichas suposiciones. Si las predicciones son ciertas, la suposición es correcta. Este enfoque se denomina modelado. Las suposiciones y los métodos de predicción se denominan modelos de machine learning.
+
+Solo durante el paso de entrenamiento el modelo conoce las preguntas y respuestas. El modelo entrenado predice el objetivo por sí mismo.
+
+Pandas librería scikit-learn o sklearn
+Es la impresión del modelo DecisionTreeClassifier con todos sus parámetros internos.
+
+print(model)
+
+| Parámetro             | Qué significa                                                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `criterion='gini'`    | El árbol usa el índice Gini para decidir cómo separar los datos. Busca divisiones que separen mejor las clases 0 y 1.      |
+| `splitter='best'`     | En cada división, el árbol intenta elegir la mejor separación posible.                                                     |
+| `max_depth=None`      | No le pusiste límite de profundidad al árbol. Puede crecer hasta que las hojas sean puras o ya no pueda seguir dividiendo. |
+| `min_samples_split=2` | Un nodo puede dividirse si tiene al menos 2 registros.                                                                     |
+| `min_samples_leaf=1`  | Cada hoja final puede quedarse con mínimo 1 registro.                                                                      |
+| `max_features=None`   | El modelo puede usar todas las columnas de `features` para buscar la mejor división.                                       |
+| `random_state=12345`  | Fija la semilla aleatoria para que el resultado sea reproducible.                                                          |
+| `class_weight=None`   | No estás ajustando el peso de las clases. Trata igual a la clase 0 y a la clase 1.                                         |
+| `ccp_alpha=0.0`       | No estás podando el árbol. Es decir, no estás simplificando el árbol después de entrenarlo.                                |
+
+causal analysis
+
+1. ¿Cuál es el modelo?
+El modelo es esta variable: model
+Y la creaste con esta línea: model = DecisionTreeClassifier()
+
+2. ¿Cómo sé que está entrenado?
+Porque ejecutaste esta línea: model.fit(features, target)
+
+La palabra clave es: fit()
+fit() significa entrenar.
+
+Cuando escribes: model.fit(features, target)
+
+le estás diciendo al modelo: Aprende usando estas columnas de datos (features) para predecir esta respuesta (target).
+
+En tu ejercicio:
+
+features= son las características de los inmuebles, por ejemplo:
+
+total_area
+rooms
+ceiling_height
+airports_nearest
+cityCenters_nearest
+
+Y:
+
+target =es lo que quieres predecir:
+price_class
+
+ETAPAS:
+Procesamiento
+Entrenamiento
+Predicción = Corresponde evaluación del margen de error
+
+===EXAMPLE===
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.read_csv('/datasets/train_data_us.csv')
+
+df.loc[df['last_price'] > 113000, 'price_class'] = 1
+df.loc[df['last_price'] <= 113000, 'price_class'] = 0
+
+features = df.drop(['last_price', 'price_class'], axis=1)
+target = df['price_class']
+
+model = DecisionTreeClassifier()
+
+model.fit(features, target)
+
+new_features = pd.DataFrame(
+    [
+        [None, None, 2.8, 25, None, 25, 0, 0, 0, None, 0, 30706.0, 7877.0],
+        [None, None, 2.75, 25, None, 25, 0, 0, 0, None, 0, 36421.0, 9176.0]
+    ],
+    columns=features.columns
+)
+
+# completa la tabla con las nuevas características
+new_features.loc[0, 'total_area'] = 900.0
+new_features.loc[0, 'bedrooms'] = 12
+new_features.loc[0, 'living_area'] = 409.7
+new_features.loc[0, 'kitchen_area'] = 112.0
+
+new_features.loc[1, 'total_area'] = 109.0
+new_features.loc[1, 'bedrooms'] = 2
+new_features.loc[1, 'living_area'] = 32.0
+new_features.loc[1, 'kitchen_area'] = 40.5
+
+# predice respuestas y muestra el resultado en la pantalla
+answers = model.predict(new_features)
+
+print(answers)
+===FIN EXAMPLE===
+
+Eso significa que estás creando un modelo de árbol de decisión y le estás fijando un estado aleatorio.
+
+model = DecisionTreeClassifier(random_state=12345)
+
+Se lee así:
+
+Crea un modelo de clasificación con árbol de decisión y usa 12345 como semilla aleatoria.
+
+Muy buena pregunta, Moi. Esa duda es clave en Machine Learning.
+
+La respuesta simple es:
+En entrenamiento y evaluación, sí tenemos la respuesta correcta.
+En la vida real, cuando usamos el modelo con datos nuevos, no la tenemos.
+
+En ese caso, utiliza esta plantilla:
+
+def accuracy(answers, predictions):
+    correct = 0
+    for i in range(len(answers)):
+        # < escribe el código aquí >
+    return correct / len(answers)
+
+Puedes establecer la profundidad de un árbol en sklearn con el parámetro max_depth:
+
+# especificar la profundidad (ilimitado por defecto)
+model = DecisionTreeClassifier(random_state=12345, max_depth=3)
+
+model.fit(features, target)
+
+===TEST===
+El conjunto de validación constituye el 25 % de los datos fuente. Entonces, ¿cómo debemos extraerlo?
+
+En sklearn hay una función llamada train_test_split, con la que se puede separar cualquier conjunto de datos en dos: entrenamiento y prueba. Pero nosotros vamos a usar esta función para obtener un conjunto de validación y uno de entrenamiento.
+
+Importa train_test_split desde el módulo model_selection de scikit-learn:
+
+from sklearn.model_selection import train_test_split
+Antes de separar, necesitamos establecer dos parámetros:
+
+Nombre del dataset que vamos a separar.
+Tamaño del conjunto de validación (test_size). El tamaño se expresa con un decimal entre 0 y 1 que representa una fracción del dataset fuente. En este caso, tenemos test_size=0.25 porque queremos trabajar con el 25 % del conjunto fuente.
+La función train_test_split() devuelve dos conjuntos de datos: entrenamiento y validación.
+
+df_train, df_valid = train_test_split(df, test_size=0.25, random_state=12345)
+
+HIPERPARÁMETROS:
+Tenemos hiperparámetros. Estos son configuraciones para algoritmos de aprendizaje. Por ejemplo, en el árbol de decisión, uno de los ejemplos es el parámetro de profundidad máxima.
+
+-Los hiperparámetros también ayudan a mejorar el modelo. 
+-Se pueden ajustar antes del entrenamiento.
+
+— min_samples_split: Este hiperparámetro determina el número mínimo de observaciones que se deben tener en un nodo antes de que pueda dividirse. Su objetivo es evitar la creación de nodos que contengan un número insuficiente de observaciones del conjunto de entrenamiento.
+— min_samples_leaf: Este hiperparámetro establece el número mínimo de observaciones que debe tener una hoja, es decir, un nodo final sin divisiones. Su propósito es prevenir que el algoritmo genere nodos hoja con un número insuficiente de observaciones del conjunto de entrenamiento.
+
+El hiperparámetro más importante de un árbol de decisión es max_depth
+
+RandomForestClassifier
+llamado bosque aleatorio. Este algoritmo entrena una gran cantidad de árboles independientes y toma una decisión mediante el voto. Un bosque aleatorio ayuda a mejorar los resultados y a evitar el sobreajuste.
+
+model.fit(features, target)
+model.score(features, target)
+
+
++++++EJERCICIO RandomForestClassifier+++++
+
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+
+df = pd.read_csv('/datasets/train_data_us.csv')
+
+df.loc[df['last_price'] > 113000, 'price_class'] = 1
+df.loc[df['last_price'] <= 113000, 'price_class'] = 0
+
+df_train, df_valid = train_test_split(
+    df, test_size=0.25, random_state=54321
+)  # segmenta el 25% de los datos para hacer el conjunto de validación
+
+features_train = df_train.drop(['last_price', 'price_class'], axis=1)
+target_train = df_train['price_class']
+
+features_valid = df_valid.drop(['last_price', 'price_class'], axis=1)
+target_valid = df_valid['price_class']
+
+best_score = 0
+best_est = 0
+
+for est in range(1, 11):  # selecciona el rango del hiperparámetro
+    model = RandomForestClassifier(
+        random_state=54321,
+        n_estimators=est
+    )  # configura el número de árboles
+
+    model.fit(features_train, target_train)  # entrena el modelo
+
+    score = model.score(features_valid, target_valid)  # calcula accuracy en validación
+
+    if score > best_score:
+        best_score = score
+        best_est = est
+
+print("La exactitud del mejor modelo en el conjunto de validación (n_estimators = {}): {}".format(best_est, best_score))
+
+Resultado
+La exactitud del mejor modelo en el conjunto de validación (n_estimators = 10): 0.8860837438423645
+
++++++EJERCICIO DecisionTreeClassifier+++++
+
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+from sklearn.model_selection import train_test_split
+
+df = pd.read_csv('/datasets/train_data_us.csv')
+df.loc[df['last_price'] > 113000, 'price_class'] = 1
+df.loc[df['last_price'] <= 113000, 'price_class'] = 0
+
+df_train, df_valid = train_test_split(df, test_size=0.25, random_state=12345)
+
+features_train = df_train.drop(['last_price', 'price_class'], axis=1)
+target_train = df_train['price_class']
+features_valid = df_valid.drop(['last_price', 'price_class'], axis=1)
+target_valid = df_valid['price_class']
+
+# crea un bucle para max_depth de 1 a 5
+for depth in range(1, 6):
+    model = DecisionTreeClassifier(random_state=12345, max_depth=depth)
+
+    model.fit(features_train, target_train)
+
+    predictions_valid = model.predict(features_valid)
+
+    print("max_depth =", depth, ": ", end='')
+    print(accuracy_score(target_valid, predictions_valid))
+
+Resultado
+max_depth = 1 : 0.8522167487684729
+max_depth = 2 : 0.8522167487684729
+max_depth = 3 : 0.8466748768472906
+max_depth = 4 : 0.8725369458128078
+max_depth = 5 : 0.8663793103448276
+
+Nombre	Exactitud	Velocidad
+árbol de decisión	Bajo	Alto
+bosque aleatorio	Alto	Bajo
+regresión logística	Medio	Alto
+
+
++++++++ automatizar el cálculo del EMC ++++++++
+
+def mse(answers, predictions):
+    total_error = 0
+    
+    for i in range(len(answers)):
+        error = answers[i] - predictions[i]
+        squared_error = error ** 2
+        total_error += squared_error
+    
+    return total_error / len(answers)
+    
+answers = [623, 253, 150, 237]
+predictions = [649, 253, 370, 148]
+
+print(mse(answers, predictions))
+
+Para calcular el EMC con sklearn, usamos:
+from sklearn.metrics import mean_squared_error
+
+Falta decidir qué modelos vamos a comparar
+
+Por lo que ya hemos trabajado, los modelos candidatos naturales son:
+
+Modelos ML como:
+
+DecisionTreeClassifier
+RandomForestClassifier
+LogisticRegression
+DummyClassifier
+train_test_split
+accuracy_score
+
