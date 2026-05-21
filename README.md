@@ -48,4 +48,15 @@ Veredicto sobre requirements.txt
 
 Tu archivo ya está bien para el proyecto. No requiere otra librería obligatoria.
 
+1. Notebook de análisis y entrenamiento
+2. Modelo aprobado RandomForestClassifier
+3. Aplicación Streamlit para probar recomendaciones
+
+## Streamlit Demo App
+
+To run the app locally:
+
+```bash
+streamlit run app.py
+
 El punto clave era scikit-learn, y ya está incluido.
