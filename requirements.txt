@@ -6,3 +6,5 @@ notebook
 ipykernel
 scikit-learn
 seaborn
+joblib
+streamlit
